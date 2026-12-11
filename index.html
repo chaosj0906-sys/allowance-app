@@ -575,6 +575,28 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
 .cal-sub.leave   { color: #7C3AED; font-size: .58rem; }
 .cal-sub.subwork { color: #0E7490; }
 .cal-sub.holiday { color: var(--danger); }
+.cal-sub.post    { color: #2563EB; }
+.cal-sub.council { color: #BE185D; }
+
+/* 근무 알람 배너 (앱 열려 있을 때) */
+.ch-alarm-banner {
+  position: fixed; left: 12px; right: 12px; top: 12px; z-index: 9999;
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; border-radius: 12px;
+  background: #1D4ED8; color: #fff; font-weight: 700; font-size: .9rem;
+  box-shadow: 0 6px 24px rgba(0,0,0,.25);
+}
+.ch-alarm-banner span { flex: 1; line-height: 1.35; }
+.ch-alarm-banner button {
+  background: #fff; color: #1D4ED8; border: none; border-radius: 8px;
+  padding: 8px 12px; font-weight: 700; font-size: .85rem; cursor: pointer;
+}
+.ch-btn {
+  padding: 10px 12px; border-radius: 10px; border: 1px solid var(--accent);
+  background: var(--accent-bg); color: var(--accent); font-weight: 700; font-size: .85rem; cursor: pointer;
+}
+.ch-preview { margin-top: 8px; font-size: .78rem; color: var(--text-2); line-height: 1.6; }
+.ch-preview b { color: var(--text-1); }
 
 /* 다크모드 칩 — 반투명 배경 + 밝은 글자 */
 @media (prefers-color-scheme: dark) {
@@ -2715,6 +2737,81 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
           </label>
         </div>
 
+        <!-- ══════ 시청 교대근무 추가 설정 ══════ -->
+        <div class="section-label">시청 교대근무 추가 설정</div>
+
+        <!-- ① 의회지원 표기 -->
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">의회지원 표기</div>
+            <div class="toggle-desc">윤번 3번째마다 달력에 "의회" 표시<br>(자동 윤번만 카운트, 수동으로 넣은 윤번 지원은 제외)</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="chUseCouncil" onchange="onCityhallToggle()">
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div id="chCouncilDetail" style="display:none; padding:8px 0 4px;">
+          <div class="field">
+            <label class="field-label">의회지원 기준일</label>
+            <input class="field-input" id="chCouncilAnchor" type="date">
+            <div class="field-hint">가장 최근에 의회지원을 섰던 윤번 날짜. 이 날부터 윤번 3번째마다 의회지원으로 표시합니다. (윤번 사용이 켜져 있어야 함)</div>
+          </div>
+        </div>
+
+        <!-- ② 근무지·근무번호 표기 -->
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">근무지·근무번호 표기</div>
+            <div class="toggle-desc">현관 1주 · 후문 1주 순환, 2주마다 번호 1 → 3 → 2 → 1<br>근무일에 "현관1", "후문3" 식으로 표시</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="chUsePost" onchange="onCityhallToggle()">
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div id="chPostDetail" style="display:none; padding:8px 0 4px;">
+          <div class="field">
+            <label class="field-label">기준일</label>
+            <input class="field-input" id="chPostAnchor" type="date">
+            <div class="field-hint">이 날짜가 속한 주(월~일)의 근무지·번호를 아래에 입력하세요.</div>
+          </div>
+          <div class="field">
+            <label class="field-label">기준 주 근무지</label>
+            <select class="field-input" id="chPostLoc">
+              <option value="현관">현관(정문)</option>
+              <option value="후문">후문</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">기준 주 근무번호</label>
+            <select class="field-input" id="chPostNum">
+              <option value="1">1번</option>
+              <option value="2">2번</option>
+              <option value="3">3번</option>
+              <option value="조장">조장 (번호 고정)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ③ 근무 알람 -->
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">근무 시간 알람</div>
+            <div class="toggle-desc">근무표 기준 근무지 이동 5분 전 알림<br>(앱이 열려 있을 때만 · 근무지·번호 표기 설정 필요)</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="chUseAlarm" onchange="onCityhallToggle()">
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div id="chAlarmDetail" style="display:none; padding:8px 0 4px;">
+          <button class="ch-btn" type="button" onclick="requestAlarmPermission()" style="width:100%;margin-bottom:6px;">휴대폰 알림 권한 허용</button>
+          <div class="field-hint">평일: 정문·후문 주간/야간 근무표 · 휴일(토·일·공휴일): 정문 주말 근무표, 후문 주는 알람 없음. 대기·식사·휴식 배치는 알람에서 제외. 저장 후 반영됩니다.</div>
+          <div class="ch-preview" id="chAlarmPreview"></div>
+        </div>
+        <!-- ══════ 시청 교대근무 추가 설정 끝 ══════ -->
+
         </div>
         <!-- ══════ 교대반 전용 설정 끝 ══════ -->
 
@@ -4319,6 +4416,15 @@ function collectConfig() {
         },
         useForcedRest: document.getElementById('useForcedRest')?.checked || false,
         useAutoEarly:  document.getElementById('useAutoEarly')?.checked !== false,
+        cityhall: {
+          useCouncil:    document.getElementById('chUseCouncil')?.checked || false,
+          councilAnchor: document.getElementById('chCouncilAnchor')?.value || '',
+          usePost:       document.getElementById('chUsePost')?.checked || false,
+          postAnchor:    document.getElementById('chPostAnchor')?.value || '',
+          postLoc:       document.getElementById('chPostLoc')?.value || '현관',
+          postNum:       document.getElementById('chPostNum')?.value || '1',
+          useAlarm:      document.getElementById('chUseAlarm')?.checked || false,
+        },
         dayteam: {
           allowException: document.getElementById('dayteamAllowException')?.checked || false,
         },
@@ -4397,6 +4503,8 @@ function saveAll() {
     localStorage.setItem('allowance_config', JSON.stringify(config));
     renderPresetBar();
     showToast(`"${name}" 저장됐습니다`);
+    scheduleCityhallAlarms();
+    renderCityhallPreview();
   } catch(e) {
     alert('저장 실패: ' + e.message);
   }
@@ -4556,6 +4664,18 @@ function _applyConfig(c) {
       document.getElementById('useForcedRest').checked = !!w.useForcedRest;
       const aeEl = document.getElementById('useAutoEarly');
       if (aeEl) aeEl.checked = w.useAutoEarly !== false;
+      // 시청 교대근무 추가 설정 복원
+      const ch = w.cityhall || {};
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const setC = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+      setC('chUseCouncil', ch.useCouncil);
+      setV('chCouncilAnchor', ch.councilAnchor || '');
+      setC('chUsePost', ch.usePost);
+      setV('chPostAnchor', ch.postAnchor || '');
+      setV('chPostLoc', ch.postLoc || '현관');
+      setV('chPostNum', ch.postNum || '1');
+      setC('chUseAlarm', ch.useAlarm);
+      onCityhallToggle();
       onRoundToggle();
       updateWpPreview();
     }
@@ -5271,6 +5391,353 @@ function isRoundDay(dateStr, round, patternAnchor, sequence, excl) {
 // 셀 수동 수정 저장소 (localStorage)
 // ════════════════════════════════════════
 
+// ════════════════════════════════════════
+// 시청 교대근무 추가 설정 (의회지원 · 근무지/번호 · 근무 알람)
+//   wp.cityhall = { useCouncil, councilAnchor, usePost, postAnchor,
+//                   postLoc('현관'|'후문'), postNum('1'|'2'|'3'|'조장'), useAlarm }
+// ════════════════════════════════════════
+
+/* ── 근무표 데이터 (첨부 근무표 2026-12 기준) ──
+ * 항목: { s:시작, e:종료(없으면 시각 지정 업무), p:근무지, w:[근무자], rest:대기·식사·휴식 }
+ * 야간표에서 12:00 이전 시각은 다음날 새벽으로 처리 */
+const CH_SLOTS_DAY = ['08:15','08:45','09:15','09:45','10:15','10:45','11:15','11:45','12:15',
+  '12:45','13:15','13:45','14:15','14:45','15:15','15:45','16:15','16:45','17:15'];
+
+function _chGrid(places, rows) {
+  const out = [];
+  rows.forEach((row, i) => {
+    row.forEach((cellTxt, c) => {
+      if (!cellTxt) return;
+      out.push({ s: CH_SLOTS_DAY[i], e: CH_SLOTS_DAY[i + 1], p: places[c].p,
+                 w: cellTxt.split(','), rest: !!places[c].rest });
+    });
+  });
+  return out;
+}
+
+const CH_FRONT_DAY = _chGrid(
+  [{ p: '현관 out' }, { p: '현관 in' }, { p: '대기', rest: true }, { p: '점심식사', rest: true }],
+  [
+    ['1','2','3,조장',''], ['2','3','1,조장',''], ['3','조장','1,2',''], ['조장','1','2,3',''],
+    ['1','2','3,조장',''], ['2','3','1,조장',''], ['3','조장','','1,2'], ['조장','3','','1,2'],
+    ['1','2','','3,조장'], ['2','1','','3,조장'], ['3','조장','1,2',''], ['조장','1','2,3',''],
+    ['1','2','3,조장',''], ['2','3','1,조장',''], ['3','조장','1,2',''], ['조장','1','2,3',''],
+    ['1','2','3,조장',''], ['2','3','1,조장',''],
+  ]);
+
+const CH_REAR_DAY = _chGrid(
+  [{ p: '북문' }, { p: '후문' }, { p: '민원동' }, { p: '대기 및 식사', rest: true }],
+  [
+    ['1','2','3','조장'], ['조장','1','2','3'], ['3','조장','1','2'], ['2','3','조장','1'],
+    ['1','2','3','조장'], ['조장','1','2','3'], ['3','조장','','1,2'], ['조장','3','','1,2'],
+    ['1','2','','3,조장'], ['2','1','','3,조장'], ['3','2','1','조장'], ['조장','3','2','1'],
+    ['1','조장','3','2'], ['2','1','조장','3'], ['3','2','1','조장'], ['조장','3','2','1'],
+    ['1','조장','3','2'], ['2','1','조장','3'],
+  ]);
+
+const CH_FRONT_NIGHT = [
+  { s:'17:15', e:'17:40', p:'현관 out', w:['1'] },
+  { s:'17:40', e:'18:00', p:'현관 out', w:['2'] },
+  { s:'18:10',            p:'9근무(~퇴청)', w:['1'] },
+  { s:'18:00', e:'18:20', p:'5초소', w:['3'] },
+  { s:'18:20', e:'20:00', p:'의회', w:['3'] },
+  { s:'17:50', e:'18:50', p:'동문', w:['조장'] },
+  { s:'18:50', e:'19:30', p:'동문(폐쇄)', w:['1'] },
+  { s:'20:30', e:'21:00', p:'대기실 청소 및 침구세팅', w:['3'] },
+  { s:'20:00', e:'22:00', p:'의회(폐쇄)', w:['2'] },
+  { s:'21:00', e:'02:30', p:'대기 및 휴식', w:['3','조장'], rest:true },
+  { s:'01:00',            p:'순찰', w:['1'] },
+  { s:'02:00',            p:'순찰', w:['2'] },
+  { s:'02:30', e:'06:30', p:'대기 및 휴식', w:['1','2'], rest:true },
+  { s:'03:00',            p:'순찰', w:['조장'] },
+  { s:'04:00',            p:'순찰', w:['3'] },
+  { s:'06:50', e:'07:30', p:'동문(개방)', w:['반장'] },
+  { s:'07:30', e:'08:15', p:'동문', w:['조장'] },
+  { s:'07:30', e:'07:50', p:'현관 out', w:['1'] },
+  { s:'07:50', e:'08:15', p:'현관 out', w:['2'] },
+  { s:'07:30', e:'08:15', p:'9근무', w:['3'] },
+];
+
+const CH_REAR_NIGHT = [
+  { s:'17:15', e:'18:00', p:'북문', w:['1'] },
+  { s:'17:15', e:'18:00', p:'후문', w:['2','조장'] },
+  { s:'17:15', e:'18:00', p:'민원동', w:['3'] },
+  { s:'18:00',            p:'신한은행 후문폐문', w:['조장'] },
+  { s:'18:00', e:'18:30', p:'북문', w:['조장'] },
+  { s:'18:00', e:'18:30', p:'민원동', w:['2'] },
+  { s:'18:00', e:'18:30', p:'후문', w:['1','3'] },
+  { s:'18:30',            p:'민원동·정문(폐문)', w:['2'] },
+  { s:'18:30', e:'19:00', p:'북문', w:['1'] },
+  { s:'19:00', e:'19:30', p:'북문(폐문)', w:['3'] },
+  { s:'19:00',            p:'순찰', w:['1'] },
+  { s:'20:00',            p:'순찰', w:['2'] },
+  { s:'21:00', e:'02:30', p:'대기 및 휴식', w:['1','2'], rest:true },
+  { s:'22:00',            p:'순찰', w:['3'] },
+  { s:'23:00',            p:'순찰', w:['조장'] },
+  { s:'07:00', e:'07:30', p:'북문(개방)·신한은행 개방', w:['1'] },
+  { s:'07:30', e:'08:15', p:'북문', w:['2'] },
+  { s:'07:00', e:'07:45', p:'민원동(개방)', w:['조장'] },
+  { s:'07:45', e:'08:15', p:'민원동', w:['3'] },
+];
+
+/** 정문 주말(토·일·공휴일) 근무표 — 주간 08:00~17:00 시작분, 나머지는 야간 */
+const CH_FRONT_HOLIDAY = [
+  { s:'08:00', e:'11:00', p:'의회', w:['1'] },
+  { s:'08:00', e:'11:00', p:'현관', w:['2','조장'] },
+  { s:'08:00', e:'11:00', p:'대기실', w:['3'], rest:true },
+  { s:'11:00', e:'14:00', p:'의회', w:['2'] },
+  { s:'11:00', e:'14:00', p:'현관', w:['3','조장'] },
+  { s:'11:00', e:'14:00', p:'대기실', w:['1'], rest:true },
+  { s:'14:00', e:'17:00', p:'의회', w:['3'] },
+  { s:'14:00', e:'17:00', p:'현관', w:['1','조장'] },
+  { s:'14:00', e:'17:00', p:'대기실', w:['2'], rest:true },
+  { s:'17:00', e:'20:00', p:'의회', w:['1'] },
+  { s:'20:30', e:'21:00', p:'대기실 청소 및 침구세팅', w:['3'] },
+  { s:'20:00', e:'02:30', p:'현관', w:['1','2'] },
+  { s:'21:00',            p:'대기실(휴식)', w:['3','조장'], rest:true },
+  { s:'02:30',            p:'대기실(휴식)', w:['1','2'], rest:true },
+  { s:'07:00', e:'08:00', p:'의회', w:['3'] },
+];
+
+const CH_ALARM_LEAD_MIN = 5;  // 알람: 근무 시작 5분 전
+
+/* ── 날짜 유틸 ── */
+function chAddDays(ds, n) {
+  const [y, m, d] = ds.split('-').map(Number);
+  return localDateStr(new Date(y, m - 1, d + n));
+}
+function _chDayNum(ds) {
+  const [y, m, d] = ds.split('-').map(Number);
+  return Math.round(Date.UTC(y, m - 1, d) / 86400000);
+}
+const _chMod = (a, n) => ((a % n) + n) % n;
+/** 두 날짜가 속한 주(월~일)의 차이(주 단위) */
+function chWeekDiff(fromDs, toDs) {
+  const mon = ds => { const n = _chDayNum(ds); return n - _chMod(n + 3, 7); }; // 1970-01-01=목 → 월요일 기준
+  return Math.round((mon(toDs) - mon(fromDs)) / 7);
+}
+function chIsHoliday(ds) {
+  const [y, m, d] = ds.split('-').map(Number);
+  const dow = new Date(y, m - 1, d).getDay();
+  return dow === 0 || dow === 6 || !!getHolidayType(ds);
+}
+
+/* ── ② 근무지·근무번호 ──
+ * 현관 1주 → 후문 1주(2주 한 바퀴), 한 바퀴 끝날 때마다 번호 1 → 3 → 2 → 1. 조장은 번호 고정. */
+const CH_NUM_ORDER = ['1', '3', '2'];
+function chPostOn(ds, ch) {
+  if (!ch?.usePost || !ch.postAnchor) return null;
+  const k = chWeekDiff(ch.postAnchor, ds);
+  const loc0 = ch.postLoc === '후문' ? 1 : 0;
+  const loc  = ['현관', '후문'][_chMod(loc0 + k, 2)];
+  let num = ch.postNum || '1';
+  if (num !== '조장') {
+    const pairs = Math.floor((k + loc0) / 2); // 현관으로 돌아올 때마다 +1
+    const i0 = Math.max(0, CH_NUM_ORDER.indexOf(num));
+    num = CH_NUM_ORDER[_chMod(i0 + pairs, 3)];
+  }
+  return { loc, num };
+}
+
+/* ── ① 의회지원 (자동 윤번 3번째마다) ── */
+let _chRoundSig = '', _chRoundCache = new Map();
+function _chShiftCtx(wp) {
+  let sequence;
+  if (wp.shiftSequence?.length) sequence = wp.shiftSequence;
+  else sequence = (SHIFT_PRESETS[wp.shiftType || '4조2교대_주야비휴'] || SHIFT_PRESETS['4조2교대_주야비휴']).sequence;
+  const round = wp.round || {};
+  const roundNorm = {
+    ...round,
+    anchorDate:      wp.useRound ? (round.anchorDate || '') : '',
+    cycle:           round.cycle || 'biweekly',
+    appointmentDate: round.appointmentDate || wp.startDate || '',
+  };
+  return { anchorDate: wp.anchorDate || '', sequence, roundNorm, excl: _roundExcl(round) };
+}
+/** buildMonthlyCells와 동일 규칙으로 '자동' 윤번 여부 판정 (수동 윤번은 포함 안 됨) */
+function chIsAutoRound(ds, ctx) {
+  const sig = JSON.stringify([ctx.anchorDate, ctx.sequence, ctx.roundNorm]);
+  if (sig !== _chRoundSig) { _chRoundSig = sig; _chRoundCache = new Map(); }
+  if (_chRoundCache.has(ds)) return _chRoundCache.get(ds);
+  let r = false;
+  if (ctx.roundNorm.anchorDate && ctx.anchorDate
+      && calcShiftType(ds, ctx.anchorDate, 0, ctx.sequence) === '휴무'
+      && !isExcluded(ds, ctx.excl)) {
+    r = isRoundDay(ds, ctx.roundNorm, ctx.anchorDate, ctx.sequence, ctx.excl);
+  }
+  _chRoundCache.set(ds, r);
+  return r;
+}
+/** 의회지원 기준일(0번째)로부터 자동 윤번 횟수가 3의 배수인 윤번이면 의회지원 */
+function isCouncilDay(ds, wp) {
+  const ch = wp?.cityhall;
+  if (!ch?.useCouncil || !ch.councilAnchor || !wp.useRound) return false;
+  const ctx = _chShiftCtx(wp);
+  if (!chIsAutoRound(ds, ctx)) return false;
+  const a = ch.councilAnchor;
+  let k = 0;
+  if (ds >= a) { for (let d = chAddDays(a, 1); d <= ds; d = chAddDays(d, 1)) if (chIsAutoRound(d, ctx)) k++; }
+  else         { for (let d = ds; d < a; d = chAddDays(d, 1)) if (chIsAutoRound(d, ctx)) k++; }
+  return k % 3 === 0;
+}
+
+/* ── ③ 근무 알람 ── */
+const _chToMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const _chFmt   = min => { const x = _chMod(min, 1440); return `${String(Math.floor(x / 60)).padStart(2,'0')}:${String(x % 60).padStart(2,'0')}`; };
+
+/** 근무일 하루(근무 시작일 기준)의 알람 목록 */
+function chShiftAlarms(ds, shift, post, isHol) {
+  if (!post || (shift !== '주간' && shift !== '야간')) return [];
+  let table;
+  if (isHol) {
+    if (post.loc === '후문') return [];  // 후문 주 휴일: 알람 없음
+    table = CH_FRONT_HOLIDAY.filter(e => {
+      const day = e.s >= '08:00' && e.s < '17:00';
+      return shift === '주간' ? day : !day;
+    });
+  } else {
+    table = post.loc === '현관'
+      ? (shift === '주간' ? CH_FRONT_DAY : CH_FRONT_NIGHT)
+      : (shift === '주간' ? CH_REAR_DAY  : CH_REAR_NIGHT);
+  }
+  // 근무 시작일 0시 기준 분 단위 (야간은 12:00 이전 → 다음날)
+  const mine = table.filter(e => e.w.includes(post.num)).map(e => {
+    let s = _chToMin(e.s);
+    if (shift === '야간' && s < 720) s += 1440;
+    let en = e.e ? _chToMin(e.e) + (s >= 1440 ? 1440 : 0) : null;
+    if (en !== null && en < s) en += 1440;
+    return { ...e, sMin: s, eMin: en };
+  }).sort((a, b) => a.sMin - b.sMin);
+
+  const groups = new Map();
+  mine.forEach(e => {
+    if (e.rest) return;
+    // 같은 근무지가 바로 이어지면 알람 생략
+    const cont = mine.some(p => p !== e && p.eMin === e.sMin && p.p === e.p);
+    if (cont) return;
+    const at = e.sMin - CH_ALARM_LEAD_MIN;
+    if (!groups.has(at)) groups.set(at, { start: e.sMin, places: [] });
+    groups.get(at).places.push(e.p);
+  });
+  const [y, m, d] = ds.split('-').map(Number);
+  return [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([at, g]) => ({
+    atMs:  new Date(y, m - 1, d, 0, at).getTime(),
+    start: _chFmt(g.start),
+    label: `${_chFmt(g.start)} ${g.places.join(' / ')}`,
+    date:  ds,
+  }));
+}
+
+/** 기간 내 근무일 알람 (저장된 설정 기준, 대체근무·종일휴가 제외) */
+function chAlarmsForRange(wp, fromDs, toDs) {
+  const ch = wp?.cityhall;
+  if (!ch?.useAlarm || !ch?.usePost || wp.workType === 'dayteam') return [];
+  const monthCache = {};
+  const out = [];
+  for (let ds = fromDs; ds <= toDs; ds = chAddDays(ds, 1)) {
+    const [y, m] = ds.split('-').map(Number);
+    const key = `${y}-${m}`;
+    if (!monthCache[key]) monthCache[key] = buildMonthlyCells(y, m);
+    const cell = monthCache[key].find(c => c.dateStr === ds);
+    if (!cell || cell.isSubstitute) continue;
+    if (cell.leave && !cell.leave.half) continue;
+    out.push(...chShiftAlarms(ds, cell.finalType, chPostOn(ds, ch), chIsHoliday(ds)));
+  }
+  return out;
+}
+
+let _chTimers = [];
+function _chLoadFired() { try { return JSON.parse(localStorage.getItem('ch_alarm_fired') || '[]'); } catch { return []; } }
+function _chSaveFired(arr) { try { localStorage.setItem('ch_alarm_fired', JSON.stringify(arr.slice(-60))); } catch {} }
+
+/** 앱이 열려 있는 동안 알람 예약 (어제 야간 ~ 내일). 놓친 지 10분 이내 알람은 즉시 표시 */
+function scheduleCityhallAlarms() {
+  _chTimers.forEach(t => clearTimeout(t));
+  _chTimers = [];
+  const wp = loadConfig()?.workplace || {};
+  const today = localDateStr();
+  const list = chAlarmsForRange(wp, chAddDays(today, -1), chAddDays(today, 1));
+  const now = Date.now();
+  const fired = _chLoadFired();
+  list.forEach(a => {
+    const key = `${a.atMs}|${a.label}`;
+    if (fired.includes(key)) return;
+    const diff = a.atMs - now;
+    if (diff <= 0 && diff > -10 * 60000) fireCityhallAlarm(a, key);
+    else if (diff > 0 && diff < 48 * 3600000) _chTimers.push(setTimeout(() => fireCityhallAlarm(a, key), diff));
+  });
+  return list;
+}
+
+function fireCityhallAlarm(a, key) {
+  const fired = _chLoadFired();
+  if (key && !fired.includes(key)) { fired.push(key); _chSaveFired(fired); }
+  const msg = `⏰ 5분 후 근무: ${a.label}`;
+  // 앱 안 배너
+  let bn = document.getElementById('chAlarmBanner');
+  if (!bn) {
+    bn = document.createElement('div');
+    bn.id = 'chAlarmBanner';
+    bn.className = 'ch-alarm-banner';
+    document.body.appendChild(bn);
+  }
+  bn.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()">확인</button>`;
+  try { navigator.vibrate?.([400, 200, 400, 200, 400]); } catch {}
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      const ac = new AC();
+      [0, 0.45, 0.9].forEach(t => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = 880; o.connect(g); g.connect(ac.destination);
+        g.gain.setValueAtTime(0.25, ac.currentTime + t);
+        o.start(ac.currentTime + t); o.stop(ac.currentTime + t + 0.3);
+      });
+    }
+  } catch {}
+  try {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification('근무 알람', { body: msg.replace('⏰ ', ''), tag: key || undefined });
+    }
+  } catch {}
+}
+
+function requestAlarmPermission() {
+  if (!('Notification' in window)) { showToast('이 브라우저는 알림을 지원하지 않아 앱 안 배너로 알립니다'); return; }
+  Notification.requestPermission().then(p => {
+    showToast(p === 'granted' ? '알림이 허용됐습니다' : '알림이 허용되지 않아 앱 안 배너로만 알립니다');
+  });
+}
+
+/** 설정 토글 → 상세 영역 표시 */
+function onCityhallToggle() {
+  const show = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? 'block' : 'none'; };
+  show('chCouncilDetail', document.getElementById('chUseCouncil')?.checked);
+  show('chPostDetail',    document.getElementById('chUsePost')?.checked);
+  show('chAlarmDetail',   document.getElementById('chUseAlarm')?.checked);
+}
+
+/** 설정 화면 알람 미리보기 (저장된 설정 기준, 지금부터 36시간) */
+function renderCityhallPreview() {
+  const el = document.getElementById('chAlarmPreview');
+  if (!el) return;
+  const wp = loadConfig()?.workplace || {};
+  const ch = wp.cityhall || {};
+  if (!ch.useAlarm) { el.innerHTML = ''; return; }
+  if (!ch.usePost || !ch.postAnchor) { el.innerHTML = '근무지·근무번호 표기를 켜고 기준일을 입력·저장해야 알람이 만들어집니다.'; return; }
+  const today = localDateStr();
+  const now = Date.now();
+  const list = chAlarmsForRange(wp, chAddDays(today, -1), chAddDays(today, 1))
+    .filter(a => a.atMs >= now - 10 * 60000 && a.atMs <= now + 36 * 3600000);
+  const post = chPostOn(today, ch);
+  const head = `<b>이번 주: ${post.loc} ${post.num === '조장' ? '조장' : post.num + '번'}</b>`;
+  if (!list.length) { el.innerHTML = `${head}<br>앞으로 36시간 안에 예정된 알람이 없습니다.`; return; }
+  el.innerHTML = head + '<br>' + list.map(a => {
+    const t = new Date(a.atMs);
+    return `• ${t.getMonth() + 1}/${t.getDate()} ${_chFmt(t.getHours() * 60 + t.getMinutes())} 알림 → ${a.label}`;
+  }).join('<br>');
+}
+
 function cellKey(dateStr) { return `cell_${dateStr}`; }
 
 function loadCellOverride(dateStr) {
@@ -5334,6 +5801,7 @@ function renderCal() {
   const weekStart = cfg?.calc?.weekStart || 'mon';
   renderCalDowHeader(weekStart);
   const firstDow = leadingBlanks(calYear, calMonth, weekStart);
+  const chCfg = cfg?.workplace?.cityhall || null;
   let html = '';
 
   // 교대반은 7열 그리드 (주간반 8열 클래스 제거)
@@ -5382,11 +5850,23 @@ function renderCal() {
       ? `<div class="cal-sub leave">${LEAVE_LABELS[cell.leave.type] || cell.leave.type}${cell.leave.half ? '½' : ''}</div>`
       : '';
 
+    // 시청 추가 설정: 근무지·번호(주간·야간 근무일), 의회지원(자동 윤번 3번째마다)
+    let chTag = '';
+    if (chCfg && !cell.isSubstitute) {
+      if ((ft === '주간' || ft === '야간') && chCfg.usePost) {
+        const post = chPostOn(cell.dateStr, chCfg);
+        if (post) chTag += `<div class="cal-sub post">${post.loc}${post.num === '조장' ? '조장' : post.num}</div>`;
+      }
+      if (ft === '윤번' && cell.autoType === '윤번' && isCouncilDay(cell.dateStr, cfg.workplace)) {
+        chTag += `<div class="cal-sub council">의회</div>`;
+      }
+    }
+
     html += `<div class="${classes}" onclick="openBs('${cell.dateStr}')">
       <span class="cal-day">${cell.day}</span>
       ${hLabel}
       <span class="cal-badge ${sl.cls} ${isManual ? 'badge-manual' : ''}">${sl.text}</span>
-      ${earlyTag}${leaveTag}${subTag}
+      ${chTag}${earlyTag}${leaveTag}${subTag}
     </div>`;
   });
 
@@ -6909,6 +7389,12 @@ document.addEventListener('DOMContentLoaded', () => {
   loadApiHolidays();
   onSystemChange();
   checkFirstRun();   // loadSaved + goScreen 대체
+  // 시청 근무 알람 — 앱이 열려 있는 동안 예약, 화면 복귀·30분마다 재예약
+  try { scheduleCityhallAlarms(); renderCityhallPreview(); } catch (e) { console.warn('근무 알람 초기화 실패:', e); }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { try { scheduleCityhallAlarms(); } catch {} }
+  });
+  setInterval(() => { try { scheduleCityhallAlarms(); } catch {} }, 30 * 60000);
 });
 </script>
 
