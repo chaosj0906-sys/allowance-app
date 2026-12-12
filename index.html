@@ -595,6 +595,34 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
   padding: 10px 12px; border-radius: 10px; border: 1px solid var(--accent);
   background: var(--accent-bg); color: var(--accent); font-weight: 700; font-size: .85rem; cursor: pointer;
 }
+.duty-seg-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.duty-seg {
+  flex: 1; padding: 9px 4px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--text-2); font-size: .82rem; font-weight: 600; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.duty-seg.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.duty-info { font-size: .78rem; color: var(--text-2); margin: 4px 0 8px; line-height: 1.5; }
+.duty-mine-tog { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--text-2); margin-bottom: 10px; cursor: pointer; }
+.duty-row { border: 1px solid var(--border); border-radius: 10px; padding: 8px; margin-bottom: 6px; background: var(--bg); }
+.duty-row.mine { border-color: var(--accent); background: var(--accent-bg); }
+.duty-row.rest { opacity: .75; }
+.duty-line { display: flex; gap: 6px; align-items: center; }
+.duty-line + .duty-line { margin-top: 6px; }
+.duty-in {
+  flex: 1; min-width: 0; padding: 7px 8px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text-1); font-size: 16px; -webkit-appearance: none;
+}
+.duty-in.w { flex: 0 0 34%; }
+.t24 { font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+.duty-tilde { color: var(--text-3); font-size: .85rem; }
+.duty-rest { display: flex; align-items: center; gap: 3px; font-size: .78rem; color: var(--text-2); white-space: nowrap; }
+.duty-del { border: none; background: none; color: var(--danger); font-size: 1rem; padding: 4px 6px; cursor: pointer; }
+.duty-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.duty-actions .ch-btn { flex: 1 1 30%; }
+.duty-empty { font-size: .82rem; color: var(--text-3); padding: 14px 4px; text-align: center; }
+.bs-duty { font-size: .82rem; color: var(--text-1); line-height: 1.7; padding: 2px 2px 4px; }
+.bs-duty .r { color: var(--text-3); }
 .ch-preview { margin-top: 8px; font-size: .78rem; color: var(--text-2); line-height: 1.6; }
 .ch-preview b { color: var(--text-1); }
 
@@ -2211,7 +2239,8 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
   color: var(--text-2);
   margin-bottom: 4px;
 }
-.dt-time-field input[type="time"] {
+.dt-time-field input[type="time"],
+.dt-time-field input.t24 {
   width: 100%;
   padding: 12px;
   border: 1.5px solid var(--line);
@@ -2443,6 +2472,7 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
     <!-- 모바일 탭 -->
     <div class="tab-bar" id="tabBar">
       <button class="tab-btn active" onclick="switchTab('workplace')">근무지</button>
+      <button class="tab-btn" onclick="switchTab('duty')">근무표</button>
       <button class="tab-btn" onclick="switchTab('rate')">단가</button>
       <button class="tab-btn" onclick="switchTab('misc')">기타</button>
     </div>
@@ -2794,21 +2824,8 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
           </div>
         </div>
 
-        <!-- ③ 근무 알람 -->
-        <div class="toggle-row">
-          <div>
-            <div class="toggle-label">근무 시간 알람</div>
-            <div class="toggle-desc">근무표 기준 근무지 이동 5분 전 알림<br>(앱이 열려 있을 때만 · 근무지·번호 표기 설정 필요)</div>
-          </div>
-          <label class="toggle">
-            <input type="checkbox" id="chUseAlarm" onchange="onCityhallToggle()">
-            <span class="toggle-track"></span>
-          </label>
-        </div>
-        <div id="chAlarmDetail" style="display:none; padding:8px 0 4px;">
-          <button class="ch-btn" type="button" onclick="requestAlarmPermission()" style="width:100%;margin-bottom:6px;">휴대폰 알림 권한 허용</button>
-          <div class="field-hint">평일: 정문·후문 주간/야간 근무표 · 휴일(토·일·공휴일): 정문 주말 근무표, 후문 주는 알람 없음. 대기·식사·휴식 배치는 알람에서 제외. 저장 후 반영됩니다.</div>
-          <div class="ch-preview" id="chAlarmPreview"></div>
+        <div class="field-hint" style="background:var(--accent-bg);color:var(--accent-t);padding:8px 10px;border-radius:8px;margin-top:6px;">
+          근무 시간 알람과 근무표(평일·휴일 / 현관·후문) 편집은 상단 <b>근무표</b> 탭에 있습니다.
         </div>
         <!-- ══════ 시청 교대근무 추가 설정 끝 ══════ -->
 
@@ -2842,6 +2859,67 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
 
       </div>
     </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       탭 2 — 근무표 (시청 교대근무: 근무 시간 알람 · 근무표 편집)
+  ════════════════════════════════ -->
+  <div class="tab-panel" id="panel-duty">
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">근무 시간 알람</span></div>
+      <div class="card-body">
+        <div class="toggle-row" style="border-bottom:none;">
+          <div>
+            <div class="toggle-label">근무 시간 알람</div>
+            <div class="toggle-desc">아래 근무표 기준, 근무지 이동 전 알림<br>(앱이 열려 있을 때만 · 근무지 탭의 근무지·번호 표기 필요)</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="chUseAlarm" onchange="onCityhallToggle()">
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div id="chAlarmDetail" style="display:none; padding:8px 0 4px;">
+          <div class="field">
+            <label class="field-label">알람 시각</label>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input class="field-input" id="chAlarmLead" type="number" min="0" max="60" value="5" style="width:96px;">
+              <span style="font-size:.85rem;color:var(--text-2);">분 전에 알림</span>
+            </div>
+          </div>
+          <button class="ch-btn" type="button" onclick="requestAlarmPermission()" style="width:100%;margin-bottom:6px;">휴대폰 알림 권한 허용</button>
+          <div class="field-hint">휴식 표시된 행(대기·식사·휴식)은 알람에서 제외 · 같은 근무지가 이어지면 1회만 울림. 저장 후 반영됩니다.</div>
+          <div class="ch-preview" id="chAlarmPreview"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">근무표 편집</span>
+        <span style="font-size:.72rem;color:var(--text-3);">교대반(시청) 전용</span>
+      </div>
+      <div class="card-body">
+        <div class="duty-seg-row" id="chSegDay"></div>
+        <div class="duty-seg-row" id="chSegLoc"></div>
+        <div class="duty-seg-row" id="chSegShift"></div>
+        <div class="duty-info" id="chDutyInfo"></div>
+        <label class="duty-mine-tog">
+          <input type="checkbox" id="chOnlyMine" onchange="renderDutyEditor()"> 이번 주 내 번호 행만 보기
+        </label>
+        <div id="chDutyRows"></div>
+        <div class="duty-actions">
+          <button class="ch-btn" type="button" onclick="chAddRow()">＋ 행 추가</button>
+          <button class="ch-btn" type="button" onclick="chSortCurrent()">시간순 정렬</button>
+          <button class="ch-btn" type="button" onclick="chResetCurrent()">이 표 기본값으로</button>
+        </div>
+        <div class="field-hint" style="margin-top:8px;">
+          시간은 24시간제(예: <b>17:40</b>, 숫자만 <b>1740</b>도 가능). 근무자는 쉼표로 구분(예: <b>1,조장</b>). 종료를 비우면 그 시각의 업무(순찰 등)로 봅니다.
+          야간 표에서 12:00 이전 시각은 다음날 새벽입니다. 편집 후 상단 <b>저장</b>을 눌러야 알람·달력에 반영됩니다.
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <!-- ════════════════════════════════
@@ -3228,12 +3306,12 @@ let myGrade = "경사";
 // ════════════════════════════════════════
 function switchTab(name) {
   document.querySelectorAll('.tab-btn').forEach((b, i) => {
-    const names = ['workplace', 'rate', 'misc'];
+    const names = ['workplace', 'duty', 'rate', 'misc'];
     b.classList.toggle('active', names[i] === name);
   });
   document.querySelectorAll('.tab-panel').forEach(p => {
     p.classList.toggle('active', p.id === 'panel-' + name);
-  });
+  });  if (name === 'duty') { try { renderDutyEditor(); renderCityhallPreview(); } catch (e) {} }
 }
 
 
@@ -4424,6 +4502,8 @@ function collectConfig() {
           postLoc:       document.getElementById('chPostLoc')?.value || '현관',
           postNum:       document.getElementById('chPostNum')?.value || '1',
           useAlarm:      document.getElementById('chUseAlarm')?.checked || false,
+          alarmLead:     chLeadMin({ alarmLead: document.getElementById('chAlarmLead')?.value }),
+          tables:        chTablesToSave(),
         },
         dayteam: {
           allowException: document.getElementById('dayteamAllowException')?.checked || false,
@@ -4675,7 +4755,10 @@ function _applyConfig(c) {
       setV('chPostLoc', ch.postLoc || '현관');
       setV('chPostNum', ch.postNum || '1');
       setC('chUseAlarm', ch.useAlarm);
+      setV('chAlarmLead', chLeadMin(ch));
+      chDraftInit(ch);
       onCityhallToggle();
+      renderDutyEditor();
       onRoundToggle();
       updateWpPreview();
     }
@@ -5586,36 +5669,77 @@ const _chToMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 +
 const _chFmt   = min => { const x = _chMod(min, 1440); return `${String(Math.floor(x / 60)).padStart(2,'0')}:${String(x % 60).padStart(2,'0')}`; };
 
 /** 근무일 하루(근무 시작일 기준)의 알람 목록 */
-function chShiftAlarms(ds, shift, post, isHol) {
-  if (!post || (shift !== '주간' && shift !== '야간')) return [];
-  let table;
-  if (isHol) {
-    if (post.loc === '후문') return [];  // 후문 주 휴일: 알람 없음
-    table = CH_FRONT_HOLIDAY.filter(e => {
-      const day = e.s >= '08:00' && e.s < '17:00';
-      return shift === '주간' ? day : !day;
+/* ── 근무표 (기본값 + 사용자 편집본) ──
+ * 키: '현관|평일|주간' 형식 (근무지 현관/후문 · 평일/휴일 · 주간/야간) — 8개 표
+ * 사용자 편집본은 workplace.cityhall.tables 에 저장(기본값과 같으면 null) */
+const CH_LOCS = ['현관', '후문'], CH_DAYS = ['평일', '휴일'], CH_SHIFTS = ['주간', '야간'];
+const chTableKey = (loc, day, shift) => `${loc}|${day}|${shift}`;
+function _chNormRow(e) {
+  const w = Array.isArray(e.w) ? e.w : String(e.w || '').split(/[,·\s]+/);
+  return { s: e.s || '', e: e.e || '', p: e.p || '', w: w.map(x => String(x).trim()).filter(Boolean), rest: !!e.rest };
+}
+let _chDefaultTablesCache = null;
+function chDefaultTables() {
+  if (!_chDefaultTablesCache) {
+    const isHolDay = e => e.s >= '08:00' && e.s < '17:00';
+    _chDefaultTablesCache = {
+      [chTableKey('현관','평일','주간')]: CH_FRONT_DAY,
+      [chTableKey('현관','평일','야간')]: CH_FRONT_NIGHT,
+      [chTableKey('후문','평일','주간')]: CH_REAR_DAY,
+      [chTableKey('후문','평일','야간')]: CH_REAR_NIGHT,
+      [chTableKey('현관','휴일','주간')]: CH_FRONT_HOLIDAY.filter(isHolDay),
+      [chTableKey('현관','휴일','야간')]: CH_FRONT_HOLIDAY.filter(e => !isHolDay(e)),
+      [chTableKey('후문','휴일','주간')]: [],   // 후문 주말 근무표 없음 → 비워 둠(알람 없음)
+      [chTableKey('후문','휴일','야간')]: [],
+    };
+    Object.keys(_chDefaultTablesCache).forEach(k => {
+      _chDefaultTablesCache[k] = _chDefaultTablesCache[k].map(_chNormRow);
     });
-  } else {
-    table = post.loc === '현관'
-      ? (shift === '주간' ? CH_FRONT_DAY : CH_FRONT_NIGHT)
-      : (shift === '주간' ? CH_REAR_DAY  : CH_REAR_NIGHT);
   }
-  // 근무 시작일 0시 기준 분 단위 (야간은 12:00 이전 → 다음날)
-  const mine = table.filter(e => e.w.includes(post.num)).map(e => {
-    let s = _chToMin(e.s);
-    if (shift === '야간' && s < 720) s += 1440;
+  return JSON.parse(JSON.stringify(_chDefaultTablesCache));
+}
+/** 적용할 근무표: 사용자 편집본이 있는 표는 그것, 없는 표는 기본값 */
+function chGetTables(ch) {
+  const t = chDefaultTables();
+  const saved = ch?.tables;
+  if (saved && typeof saved === 'object') {
+    Object.keys(t).forEach(k => { if (Array.isArray(saved[k])) t[k] = saved[k].map(_chNormRow); });
+  }
+  return t;
+}
+function chLeadMin(ch) {
+  const n = parseInt(ch?.alarmLead, 10);
+  return Number.isFinite(n) ? Math.min(60, Math.max(0, n)) : CH_ALARM_LEAD_MIN;
+}
+/** 표의 시간순 정렬 키 (야간 표: 12:00 이전은 다음날, 시작 비어 있으면 맨 뒤) */
+function _chSortKey(e, shift) {
+  if (!e.s) return 99999;
+  let v = _chToMin(e.s);
+  if (shift === '야간' && v < 720) v += 1440;
+  return v;
+}
+/** 하루치 내 근무 항목 (근무 시작일 0시 기준 분) */
+function chMyEntries(shift, post, isHol, tables) {
+  if (!post || (shift !== '주간' && shift !== '야간')) return [];
+  const table = (tables || chDefaultTables())[chTableKey(post.loc, isHol ? '휴일' : '평일', shift)] || [];
+  return table.filter(e => e.s && e.w.includes(post.num)).map(e => {
+    const s = _chSortKey(e, shift);
     let en = e.e ? _chToMin(e.e) + (s >= 1440 ? 1440 : 0) : null;
     if (en !== null && en < s) en += 1440;
     return { ...e, sMin: s, eMin: en };
   }).sort((a, b) => a.sMin - b.sMin);
+}
 
+function chShiftAlarms(ds, shift, post, isHol, opts = {}) {
+  const lead = opts.lead ?? CH_ALARM_LEAD_MIN;
+  const mine = chMyEntries(shift, post, isHol, opts.tables);
   const groups = new Map();
   mine.forEach(e => {
     if (e.rest) return;
     // 같은 근무지가 바로 이어지면 알람 생략
     const cont = mine.some(p => p !== e && p.eMin === e.sMin && p.p === e.p);
     if (cont) return;
-    const at = e.sMin - CH_ALARM_LEAD_MIN;
+    const at = e.sMin - lead;
     if (!groups.has(at)) groups.set(at, { start: e.sMin, places: [] });
     groups.get(at).places.push(e.p);
   });
@@ -5625,6 +5749,7 @@ function chShiftAlarms(ds, shift, post, isHol) {
     start: _chFmt(g.start),
     label: `${_chFmt(g.start)} ${g.places.join(' / ')}`,
     date:  ds,
+    lead,
   }));
 }
 
@@ -5641,7 +5766,8 @@ function chAlarmsForRange(wp, fromDs, toDs) {
     const cell = monthCache[key].find(c => c.dateStr === ds);
     if (!cell || cell.isSubstitute) continue;
     if (cell.leave && !cell.leave.half) continue;
-    out.push(...chShiftAlarms(ds, cell.finalType, chPostOn(ds, ch), chIsHoliday(ds)));
+    out.push(...chShiftAlarms(ds, cell.finalType, chPostOn(ds, ch), chIsHoliday(ds),
+                              { tables: chGetTables(ch), lead: chLeadMin(ch) }));
   }
   return out;
 }
@@ -5672,7 +5798,7 @@ function scheduleCityhallAlarms() {
 function fireCityhallAlarm(a, key) {
   const fired = _chLoadFired();
   if (key && !fired.includes(key)) { fired.push(key); _chSaveFired(fired); }
-  const msg = `⏰ 5분 후 근무: ${a.label}`;
+  const msg = `⏰ ${a.lead ?? CH_ALARM_LEAD_MIN}분 후 근무: ${a.label}`;
   // 앱 안 배너
   let bn = document.getElementById('chAlarmBanner');
   if (!bn) {
@@ -5736,6 +5862,140 @@ function renderCityhallPreview() {
     const t = new Date(a.atMs);
     return `• ${t.getMonth() + 1}/${t.getDate()} ${_chFmt(t.getHours() * 60 + t.getMinutes())} 알림 → ${a.label}`;
   }).join('<br>');
+}
+
+/* ── 근무표 편집기 (설정 > 근무표 탭) ──
+ * 편집본은 chTablesDraft에 두고, 상단 [저장] 시 collectConfig가 workplace.cityhall.tables로 저장 */
+let chTablesDraft = null;
+let chEditSel = { day: '평일', loc: '현관', shift: '주간' };
+
+function chDraftInit(ch) { chTablesDraft = chGetTables(ch); }
+function _chCurTable() {
+  if (!chTablesDraft) chDraftInit(loadConfig()?.workplace?.cityhall);
+  const k = chTableKey(chEditSel.loc, chEditSel.day, chEditSel.shift);
+  if (!chTablesDraft[k]) chTablesDraft[k] = [];
+  return chTablesDraft[k];
+}
+/** 저장용: 기본값과 같은 표는 빼고(=기본값 따라감), 시작 시각 없는 행은 버림 */
+function chTablesToSave() {
+  if (!chTablesDraft) return loadConfig()?.workplace?.cityhall?.tables ?? null;
+  const def = chDefaultTables();
+  const out = {};
+  // 표 순서(정렬 여부)와 무관하게 내용으로 비교 — 시간순 + 내용 문자열로 정렬해 비교·저장
+  const canon = (rows, k) => {
+    const shift = k.split('|')[2];
+    return rows.map(_chNormRow).filter(r => r.s).sort((a, b) =>
+      (_chSortKey(a, shift) - _chSortKey(b, shift)) || JSON.stringify(a).localeCompare(JSON.stringify(b)));
+  };
+  Object.keys(chTablesDraft).forEach(k => {
+    const rows = canon(chTablesDraft[k], k);
+    if (JSON.stringify(rows) !== JSON.stringify(canon(def[k] || [], k))) out[k] = rows;
+  });
+  return Object.keys(out).length ? out : null;
+}
+/** 편집 화면 기준 이번 주 근무지·번호 (근무지 탭의 입력값) */
+function chFormPost() {
+  const v = id => document.getElementById(id);
+  return chPostOn(localDateStr(), {
+    usePost:    v('chUsePost')?.checked,
+    postAnchor: v('chPostAnchor')?.value,
+    postLoc:    v('chPostLoc')?.value,
+    postNum:    v('chPostNum')?.value,
+  });
+}
+function chSelect(key, val) { chEditSel[key] = val; chSortCurrent(true); }
+
+function renderDutyEditor() {
+  const box = document.getElementById('chDutyRows');
+  if (!box) return;
+  const seg = (id, key, vals, labels) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = vals.map((v, i) =>
+      `<button type="button" class="duty-seg${chEditSel[key] === v ? ' active' : ''}" onclick="chSelect('${key}','${v}')">${labels[i]}</button>`).join('');
+  };
+  seg('chSegDay',   'day',   CH_DAYS,   ['평일', '휴일(토·일·공휴일)']);
+  seg('chSegLoc',   'loc',   CH_LOCS,   ['현관(정문)', '후문']);
+  seg('chSegShift', 'shift', CH_SHIFTS, ['주간', '야간']);
+
+  const rows = _chCurTable();
+  const post = chFormPost();
+  const myNum = post?.num || null;
+  const onlyMine = !!document.getElementById('chOnlyMine')?.checked && !!myNum;
+  const info = document.getElementById('chDutyInfo');
+  if (info) {
+    const me = post ? `이번 주 내 근무: <b>${post.loc} ${post.num === '조장' ? '조장' : post.num + '번'}</b> (내 번호 행 강조)` : '근무지 탭에서 근무지·번호 표기를 켜면 내 번호 행이 강조됩니다';
+    info.innerHTML = `${chEditSel.day} · ${chEditSel.loc} · ${chEditSel.shift} — ${rows.length}행<br>${me}`;
+  }
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const html = rows.map((r, i) => {
+    const mine = myNum && r.w.includes(myNum);
+    if (onlyMine && !mine) return '';
+    return `<div class="duty-row${mine ? ' mine' : ''}${r.rest ? ' rest' : ''}">
+      <div class="duty-line">
+        <input class="duty-in t24" type="text" inputmode="numeric" maxlength="6" placeholder="시작" value="${esc(r.s)}" data-prev="${esc(r.s)}" onchange="chEditCell(${i},'s',time24Commit(this))" aria-label="시작 (24시간제)">
+        <span class="duty-tilde">~</span>
+        <input class="duty-in t24" type="text" inputmode="numeric" maxlength="6" placeholder="종료" value="${esc(r.e)}" data-prev="${esc(r.e)}" onchange="chEditCell(${i},'e',time24Commit(this))" aria-label="종료 (24시간제)">
+        <button type="button" class="duty-del" onclick="chDelRow(${i})" aria-label="행 삭제">✕</button>
+      </div>
+      <div class="duty-line">
+        <input class="duty-in" type="text" value="${esc(r.p)}" placeholder="근무지" onchange="chEditCell(${i},'p',this.value)">
+        <input class="duty-in w" type="text" value="${esc(r.w.join(','))}" placeholder="1,조장" onchange="chEditCell(${i},'w',this.value)">
+        <label class="duty-rest"><input type="checkbox" ${r.rest ? 'checked' : ''} onchange="chEditCell(${i},'rest',this.checked)">휴식</label>
+      </div>
+    </div>`;
+  }).join('');
+  box.innerHTML = html || `<div class="duty-empty">${rows.length ? '이번 주 내 번호가 들어간 행이 없습니다' : '등록된 근무가 없습니다 (알람 없음) — ＋ 행 추가로 입력'}</div>`;
+}
+function chEditCell(i, field, val) {
+  const r = _chCurTable()[i];
+  if (!r) return;
+  if (field === 'w') r.w = _chNormRow({ w: val }).w;
+  else if (field === 'rest') r.rest = !!val;
+  else r[field] = String(val || '').trim();
+  renderDutyEditor();
+}
+function chAddRow() {
+  const rows = _chCurTable();
+  const last = rows[rows.length - 1];
+  rows.push({ s: last?.e || last?.s || '', e: '', p: '', w: [], rest: false });
+  renderDutyEditor();
+}
+function chDelRow(i) { _chCurTable().splice(i, 1); renderDutyEditor(); }
+function chSortCurrent(silent) {
+  const rows = _chCurTable();
+  rows.sort((a, b) => _chSortKey(a, chEditSel.shift) - _chSortKey(b, chEditSel.shift));
+  renderDutyEditor();
+  if (!silent) showToast('시간순으로 정렬했습니다');
+}
+function chResetCurrent() {
+  const k = chTableKey(chEditSel.loc, chEditSel.day, chEditSel.shift);
+  if (!confirm(`${chEditSel.day} · ${chEditSel.loc} · ${chEditSel.shift} 근무표를 기본값으로 되돌릴까요?`)) return;
+  chTablesDraft[k] = chDefaultTables()[k] || [];
+  renderDutyEditor();
+  showToast('기본값으로 되돌렸습니다 (저장 시 반영)');
+}
+
+/** 바텀시트용: 그날 내 근무 시간 목록 HTML */
+function chDayScheduleHtml(cell, wp) {
+  const ch = wp?.cityhall;
+  if (!ch?.usePost || wp.workType === 'dayteam' || cell.isSubstitute) return '';
+  const ft = cell.finalType;
+  if (ft !== '주간' && ft !== '야간') return '';
+  const post = chPostOn(cell.dateStr, ch);
+  if (!post) return '';
+  const isHol = chIsHoliday(cell.dateStr);
+  // 같은 근무지가 바로 이어지는 행은 한 줄로 합쳐 표시 (예: 08:45~09:45 대기)
+  const list = [];
+  chMyEntries(ft, post, isHol, chGetTables(ch)).forEach(e => {
+    const prev = list[list.length - 1];
+    if (prev && prev.eMin !== null && prev.eMin === e.sMin && prev.p === e.p && prev.rest === e.rest) prev.eMin = e.eMin;
+    else list.push({ ...e });
+  });
+  const who = `${post.loc} ${post.num === '조장' ? '조장' : post.num + '번'} · ${isHol ? '휴일' : '평일'} ${ft}`;
+  const body = list.length
+    ? list.map(e => `<div${e.rest ? ' class="r"' : ''}>${_chFmt(e.sMin)}${e.eMin !== null ? '~' + _chFmt(e.eMin) : ''} ${e.p}</div>`).join('')
+    : '<div class="r">등록된 근무가 없습니다 (설정 > 근무표에서 입력)</div>';
+  return `<div class="bs-section">내 근무 시간 (${who})</div><div class="bs-duty">${body}</div>`;
 }
 
 function cellKey(dateStr) { return `cell_${dateStr}`; }
@@ -6214,6 +6474,7 @@ function renderBsContent(cell) {
     + '<span>' + parseInt(m) + '월 ' + parseInt(d) + '일 (' + dowKR + ')' + hName + '</span>'
     + statusBadge
     + '</div>'
+    + chDayScheduleHtml(cell, loadConfig()?.workplace)
     + '<div class="bs-section">근무 유형</div>'
     + '<div class="bs-type-grid">' + typeBtns + '</div>'
     + '<div class="bs-section">대체근무</div>'
@@ -6498,11 +6759,11 @@ function renderDtBsContent(cell) {
     <div class="dt-time-row" id="dtTimeRow">
       <div class="dt-time-field">
         <label id="dtCheckInLabel">출근 시각</label>
-        <input type="time" id="dtCheckIn" value="${cell.checkIn || ''}" onchange="onDtTimeChange()">
+        <input class="t24" type="text" inputmode="numeric" maxlength="6" placeholder="예: 07:50" id="dtCheckIn" value="${cell.checkIn || ''}" data-prev="${cell.checkIn || ''}" onchange="time24Commit(this); onDtTimeChange()">
       </div>
       <div class="dt-time-field">
         <label id="dtCheckOutLabel">퇴근 시각</label>
-        <input type="time" id="dtCheckOut" value="${cell.checkOut || ''}" onchange="onDtTimeChange()">
+        <input class="t24" type="text" inputmode="numeric" maxlength="6" placeholder="예: 19:30" id="dtCheckOut" value="${cell.checkOut || ''}" data-prev="${cell.checkOut || ''}" onchange="time24Commit(this); onDtTimeChange()">
       </div>
     </div>
     <div class="dt-ot-result" id="dtOtResult"></div>
@@ -6599,8 +6860,8 @@ function updateDtTimeAvailability() {
 function onDtTimeChange() { updateDtOtResult(); }
 
 function updateDtOtResult() {
-  const ci = document.getElementById('dtCheckIn')?.value || null;
-  const co = document.getElementById('dtCheckOut')?.value || null;
+  const ci = normTime24(document.getElementById('dtCheckIn')?.value) || null;
+  const co = normTime24(document.getElementById('dtCheckOut')?.value) || null;
   const el = document.getElementById('dtOtResult');
   if (!el) return;
 
@@ -6635,8 +6896,8 @@ function updateDtOtResult() {
 }
 
 function confirmDtBs() {
-  let ci = document.getElementById('dtCheckIn')?.value || null;
-  let co = document.getElementById('dtCheckOut')?.value || null;
+  let ci = normTime24(document.getElementById('dtCheckIn')?.value) || null;
+  let co = normTime24(document.getElementById('dtCheckOut')?.value) || null;
   const leave = dtPendingLeave;
 
   // 전일 휴가면 시각 무시(초과 없음)
@@ -7200,6 +7461,34 @@ function printReport() {
   setTimeout(() => { document.title = origTitle; }, 1000);
 }
 let toastTimer;
+// ════════════════════════════════════════
+// 24시간제 시간 입력 (기본 time 입력칸은 기기 설정에 따라 오전/오후로 보이므로 대체)
+//   허용: 08:15 · 8:15 · 0815 · 815 · 8 · 8시15분 · 08.15 → 'HH:MM'
+// ════════════════════════════════════════
+function normTime24(v) {
+  const t = String(v ?? '').trim().replace(/\s+/g, '');
+  if (!t) return '';
+  let h, m;
+  let mt = t.match(/^(\d{1,2})[:.시h]?(\d{2})?분?$/i);
+  if (mt && !(mt[2] === undefined && mt[1].length > 2)) { h = +mt[1]; m = mt[2] === undefined ? 0 : +mt[2]; }
+  else if ((mt = t.match(/^(\d{1,2})(\d{2})$/))) { h = +mt[1]; m = +mt[2]; }
+  else return null;
+  if (h > 23 || m > 59) return null;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+/** 입력칸 값 확정: 정상이면 HH:MM으로 정리, 잘못되면 이전 값으로 되돌리고 안내 */
+function time24Commit(el) {
+  const v = normTime24(el.value);
+  if (v === null) {
+    showToast('시간은 24시간제로 입력하세요 (예: 08:15, 1740)');
+    el.value = el.dataset.prev || '';
+    return el.value;
+  }
+  el.value = v;
+  el.dataset.prev = v;
+  return v;
+}
+
 function showToast(msg) {
   let t = document.getElementById('toast');
   if (!t) {
