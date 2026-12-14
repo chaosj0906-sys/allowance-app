@@ -628,6 +628,99 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
 .duty-empty { font-size: .82rem; color: var(--text-3); padding: 14px 4px; text-align: center; }
 .bs-duty { font-size: .82rem; color: var(--text-1); line-height: 1.7; padding: 2px 2px 4px; }
 .bs-duty .r { color: var(--text-3); }
+
+/* ══════ 근무 화면 ══════ */
+#screen-duty { max-width: 600px; margin: 0 auto; padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+.duty-body { padding: 12px 12px 0; }
+.duty-back-btn { border: none; background: none; color: var(--accent); font-weight: 700; font-size: .9rem; padding: 8px 4px; cursor: pointer; }
+.duty-view-tabs { display: flex; gap: 6px; margin-top: 10px; }
+.duty-view-btn {
+  flex: 1; padding: 9px 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg);
+  color: var(--text-2); font-size: .85rem; font-weight: 600; cursor: pointer; touch-action: manipulation;
+}
+.duty-view-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.duty-today { border-color: var(--accent); }
+.dt-title { font-size: .78rem; color: var(--text-3); font-weight: 600; margin-bottom: 6px; }
+.dt-main { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.dt-main .cal-badge { font-size: .8rem; padding: 3px 8px; }
+.dt-big { font-size: 1.35rem; font-weight: 800; color: var(--text-1); }
+.dt-kind { font-size: .82rem; color: var(--text-2); }
+.dt-line { font-size: .92rem; color: var(--text-1); padding: 6px 0; border-top: 1px solid var(--border); }
+.dt-line.rest { color: var(--text-3); }
+.dt-lab { display: inline-block; min-width: 34px; font-size: .72rem; font-weight: 700; color: #fff; background: var(--accent); border-radius: 6px; padding: 2px 6px; margin-right: 8px; text-align: center; }
+.dt-in { font-size: .78rem; color: var(--accent); font-weight: 700; }
+.duty-nav { display: flex; align-items: center; gap: 8px; margin: 2px 0 10px; }
+.duty-nav-title { flex: 1; text-align: center; font-weight: 700; font-size: 1rem; color: var(--text-1); }
+.duty-nav-title small { font-size: .7rem; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 6px; margin-left: 4px; }
+.duty-today-btn { border: 1px solid var(--accent); background: var(--accent-bg); color: var(--accent); border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: .8rem; cursor: pointer; }
+.duty-sum { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: .95rem; }
+.duty-flag { font-size: .72rem; color: #B45309; background: #FEF3C7; border-radius: 6px; padding: 2px 6px; font-weight: 700; }
+.duty-chg { display: flex; gap: 8px; }
+.duty-chg label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: .75rem; font-weight: 600; color: var(--text-2); }
+.duty-sel { padding: 9px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text-1); font-size: 16px; min-width: 0; }
+.ch-btn.danger { border-color: var(--danger); color: var(--danger); background: transparent; }
+.duty-src { font-size: .72rem; color: var(--text-3); }
+.dsch-head, .dsch-row { display: grid; grid-template-columns: 96px 1fr 70px; gap: 6px; padding: 7px 6px; font-size: .86rem; align-items: center; }
+.dsch-head { font-size: .72rem; color: var(--text-3); font-weight: 700; border-bottom: 1px solid var(--border); }
+.dsch-row { border-bottom: 1px solid var(--border); color: var(--text-1); }
+.dsch-row .t { font-variant-numeric: tabular-nums; }
+.dsch-row .w { color: var(--text-2); font-size: .8rem; }
+.dsch-row.mine { background: var(--accent-bg); border-radius: 8px; font-weight: 700; }
+.dsch-row.rest { color: var(--text-3); }
+.dmon-row { display: flex; align-items: center; gap: 8px; padding: 9px 6px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: .86rem; }
+.dmon-row:active { background: var(--accent-bg); }
+.dmon-row.today { background: var(--accent-bg); border-radius: 8px; }
+.dmon-row.off { opacity: .6; }
+.dmon-row .d { width: 44px; flex-shrink: 0; font-weight: 700; color: var(--text-1); }
+.dmon-row .d small { font-weight: 500; color: var(--text-3); }
+.dmon-row .d.sun, .dmon-row .d.sun small { color: var(--danger); }
+.dmon-row .d.sat, .dmon-row .d.sat small { color: var(--accent); }
+.dmon-row .cal-badge { flex-shrink: 0; }
+.dmon-row .loc { flex: 1; min-width: 0; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dmon-row .loc .muted { color: var(--text-3); font-size: .76rem; }
+.dmon-row .ex { font-size: .72rem; color: var(--text-3); text-align: right; max-width: 40%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dmon-sub { font-size: .68rem; color: #0E7490; font-weight: 700; }
+.duty-2col { display: flex; gap: 8px; }
+.duty-2col .field { flex: 1; min-width: 0; }
+.duty-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.duty-chip { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: .8rem; color: var(--text-3); cursor: pointer; background: var(--bg); }
+.duty-chip.on { border-color: var(--accent); color: var(--accent-t); background: var(--accent-bg); font-weight: 600; }
+.duty-chip input { width: 14px; height: 14px; margin: 0; }
+.ch-preview .now b { color: var(--accent); }
+.duty-save-big { width: 100%; margin: 4px 0 16px; padding: 14px; border: none; border-radius: 12px; background: var(--accent); color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+
+/* 근무표 (표 형식) */
+.sh-ctrl { display: flex; gap: 8px; margin-bottom: 8px; }
+.sh-f { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: .74rem; font-weight: 600; color: var(--text-2); }
+.sh-f.wide { flex: 3; }
+.sh-wrap { overflow-x: auto; margin: 6px 0; border: 1px solid var(--border); border-radius: 10px; }
+.sh-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .8rem; }
+.sh-table th { background: var(--accent-bg); color: var(--accent-t); font-weight: 700; font-size: .72rem; padding: 6px 2px; border-bottom: 1px solid var(--border); word-break: keep-all; }
+.sh-table th.rest { color: var(--text-3); background: var(--bg); }
+.sh-table th.t, .sh-table td.t { width: 58px; }
+.sh-table td { padding: 6px 2px; text-align: center; border-top: 1px solid var(--border); color: var(--text-1); word-break: keep-all; }
+.sh-table td + td, .sh-table th + th { border-left: 1px solid var(--border); }
+.sh-table td.t { font-variant-numeric: tabular-nums; font-weight: 600; font-size: .76rem; line-height: 1.2; }
+.sh-table td.t small { display: block; font-weight: 400; color: var(--text-3); font-size: .68rem; }
+.sh-table td.c { cursor: pointer; }
+.sh-table td.rest { color: var(--text-3); background: var(--bg); }
+.sh-table td.mine, .sh-table tr.mine td { background: var(--accent-bg); color: var(--accent-t); font-weight: 800; }
+.sh-table .ph { color: var(--border); }
+.sh-table.list td.l { text-align: left; padding-left: 8px; }
+.sh-table.list th.w, .sh-table.list td.w { width: 64px; }
+.sh-table.list tr { cursor: pointer; }
+.sh-table.list tr.rest td { color: var(--text-3); }
+.sh-table .task { font-size: .72rem; color: #B45309; font-weight: 700; }
+.sh-memo { font-size: .76rem; color: var(--text-2); background: #FEF3C7; border-radius: 8px; padding: 8px 10px; margin-top: 8px; line-height: 1.5; }
+.sh-cols { margin: 8px 0; font-size: .82rem; }
+.sh-cols summary { cursor: pointer; color: var(--accent); font-weight: 700; padding: 6px 0; }
+.sh-cols .duty-line { margin-top: 6px; }
+.duty-sel.sm { padding: 4px 6px; font-size: .78rem; margin-left: 6px; }
+.ch-btn.primary { background: var(--accent); color: #fff; }
+.ch-pick-ov { position: fixed; inset: 0; z-index: 9998; background: rgba(0,0,0,.4); display: none; align-items: flex-end; justify-content: center; }
+.ch-pick { background: var(--surface); width: 100%; max-width: 600px; border-radius: 16px 16px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); max-height: 85vh; overflow-y: auto; }
+.ch-pick-title { font-weight: 800; font-size: 1rem; color: var(--text-1); margin-bottom: 12px; }
+.ch-pick .duty-chip { font-size: 1rem; padding: 10px 16px; }
 .ch-preview { margin-top: 8px; font-size: .78rem; color: var(--text-2); line-height: 1.6; }
 .ch-preview b { color: var(--text-1); }
 
@@ -2409,6 +2502,9 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
         <button class="pc-top-btn" id="pc-nav-calendar" onclick="goScreen('calendar')">
           📅 월현황
         </button>
+        <button class="pc-top-btn" id="pc-nav-duty" onclick="goScreen('duty')">
+          🕘 근무
+        </button>
         <button class="pc-top-btn" id="pc-nav-report" onclick="goScreen('report')">
           📋 정산
         </button>
@@ -2449,6 +2545,193 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
 
   </div><!-- /#screen-calendar -->
 
+  <!-- ════════════════════════════════
+       근무 화면 — 오늘 나의 근무 · 일 근무스케줄표 · 월 근무현황 · ⚙ 근무 설정
+  ════════════════════════════════ -->
+  <div class="screen" id="screen-duty" style="display:none;">
+    <div class="header">
+      <div class="header-top" id="dutyHeadMain">
+        <span class="cal-title">근무 스케줄</span>
+        <button class="header-save-btn" onclick="openDutySettings()">⚙ 근무 설정</button>
+      </div>
+      <div class="header-top" id="dutyHeadSet" style="display:none;">
+        <button class="duty-back-btn" onclick="closeDutySettings()">← 근무</button>
+        <span class="cal-title">근무 설정</span>
+        <button class="header-save-btn" onclick="saveDutySettings()">저장</button>
+      </div>
+      <div class="duty-view-tabs" id="dutyViewTabs">
+        <button class="duty-view-btn active" data-view="day" onclick="dutySetView('day')">일 근무스케줄표</button>
+        <button class="duty-view-btn" data-view="month" onclick="dutySetView('month')">월 근무현황</button>
+      </div>
+    </div>
+
+    <div class="duty-body" id="dutyMain">
+      <div class="card duty-today" id="dutyToday"></div>
+      <div id="dutyDayView"></div>
+      <div id="dutyMonthView" style="display:none;"></div>
+    </div>
+
+    <div class="duty-body" id="dutySettings" style="display:none;">
+
+      <!-- ① 근무지·번호 순환 -->
+      <div class="card">
+        <div class="card-head"><span class="card-title">① 근무 순서 · 순번</span></div>
+        <div class="card-body">
+          <div class="toggle-row" style="border-bottom:none;">
+            <div>
+              <div class="toggle-label">근무지·번호 자동 순환</div>
+              <div class="toggle-desc">현관 1주 ↔ 후문 1주, 번호는 정한 순서대로 순환<br>근무일에 "현관1", "후문3" 식으로 표시</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="chUsePost" onchange="onCityhallToggle(); renderPostPreview(); renderDutyEditor();">
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+          <div id="chPostDetail" style="display:none; padding:8px 0 4px;">
+            <div class="field">
+              <label class="field-label">기준일</label>
+              <input class="field-input" id="chPostAnchor" type="date" onchange="renderPostPreview(); renderDutyEditor();">
+              <div class="field-hint">이 날짜가 속한 주(월~일)의 근무지·번호를 아래에 입력하세요.</div>
+            </div>
+            <div class="duty-2col">
+              <div class="field">
+                <label class="field-label">그 주 근무지</label>
+                <select class="field-input" id="chPostLoc" onchange="renderPostPreview(); renderDutyEditor();">
+                  <option value="현관">현관(정문)</option>
+                  <option value="후문">후문</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label">그 주 번호</label>
+                <select class="field-input" id="chPostNum" onchange="renderPostPreview(); renderDutyEditor();">
+                  <option value="1">1번</option>
+                  <option value="2">2번</option>
+                  <option value="3">3번</option>
+                  <option value="조장">조장 (고정)</option>
+                </select>
+              </div>
+            </div>
+            <div class="duty-2col">
+              <div class="field">
+                <label class="field-label">번호 순서</label>
+                <select class="field-input" id="chNumOrder" onchange="renderPostPreview(); renderDutyEditor();"><option value="1,3,2">1 → 3 → 2 → 1</option><option value="1,2,3">1 → 2 → 3 → 1</option><option value="2,1,3">2 → 1 → 3 → 2</option><option value="2,3,1">2 → 3 → 1 → 2</option><option value="3,1,2">3 → 1 → 2 → 3</option><option value="3,2,1">3 → 2 → 1 → 3</option></select>
+              </div>
+              <div class="field">
+                <label class="field-label">번호 바뀌는 때</label>
+                <select class="field-input" id="chNumEvery" onchange="renderPostPreview(); renderDutyEditor();">
+                  <option value="cycle">2주마다</option>
+                  <option value="week">매주</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-hint" style="margin-top:-6px;">2주마다 = 현관·후문 한 바퀴 돌고 현관으로 돌아올 때 번호가 바뀝니다.</div>
+            <div class="ch-preview" id="chPostPreview"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② 의회지원 -->
+      <div class="card">
+        <div class="card-head"><span class="card-title">② 윤번 (데이터센터 · 의회지원)</span></div>
+        <div class="card-body">
+          <div class="toggle-row" style="border-bottom:none;">
+            <div>
+              <div class="toggle-label">의회지원 (윤번 3번째마다)</div>
+              <div class="toggle-desc">자동 윤번 3번째마다 근무지 "의회"로 표시·적용<br>(수동으로 넣은 윤번 지원은 카운트 제외 · 윤번 사용 필요)</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="chUseCouncil" onchange="onCityhallToggle()">
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+          <div id="chCouncilDetail" style="display:none; padding:8px 0 4px;">
+            <div class="field">
+              <label class="field-label">의회지원 기준일</label>
+              <input class="field-input" id="chCouncilAnchor" type="date">
+              <div class="field-hint">가장 최근에 의회지원을 섰던 윤번 날짜</div>
+            </div>
+          </div>
+          <div class="toggle-row" style="border-bottom:none;">
+            <div>
+              <div class="toggle-label">윤번 날 = 데이터센터 근무</div>
+              <div class="toggle-desc">윤번 근무일에 데이터센터(08:00~17:00, 1시간씩 순번) 근무표·알람 적용<br>의회지원일은 의회지원 1인 — 현재 알람 없음</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="chUseRoundDC" checked>
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+          <div class="field">
+            <label class="field-label">윤번 날 내 순번 (데이터센터)</label>
+            <select class="field-input" id="chRoundNum" onchange="renderDutyEditor()">
+              <option value="1">1번</option><option value="2">2번</option><option value="3">3번</option><option value="4">4번</option>
+            </select>
+            <div class="field-hint">그날 순번이 다르면 근무 화면 → 일 근무스케줄표에서 그날 번호만 바꾸세요.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 근무표 (표 형식) -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">③ 근무표</span>
+          <span style="font-size:.72rem;color:var(--text-3);">24시간제</span>
+        </div>
+        <div class="card-body">
+          <div class="duty-seg-row" id="chSegLoc"></div>
+          <div class="duty-seg-row" id="chSegDay"></div>
+          <div class="duty-seg-row" id="chSegShift"></div>
+          <div id="chSheetBox"></div>
+          <div class="duty-actions">
+            <button class="ch-btn" type="button" onclick="chResetCurrent()">이 표 기본값으로</button>
+          </div>
+          <div class="field-hint" style="margin-top:8px;">
+            결원 등으로 <b>하루만</b> 바뀌면 여기 말고 근무 화면 → 일 근무스케줄표에서 그날만 수정하세요.
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ 근무 알람 -->
+      <div class="card">
+        <div class="card-head"><span class="card-title">④ 근무 알람</span></div>
+        <div class="card-body">
+          <div class="toggle-row" style="border-bottom:none;">
+            <div>
+              <div class="toggle-label">근무 시간 알람</div>
+              <div class="toggle-desc">근무지 이동 전 알림 (앱이 열려 있을 때만)</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="chUseAlarm" onchange="onCityhallToggle()">
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+          <div id="chAlarmDetail" style="display:none; padding:8px 0 4px;">
+            <div class="field">
+              <label class="field-label">알람 시각</label>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <input class="field-input" id="chAlarmLead" type="number" min="0" max="60" value="5" style="width:96px;">
+                <span style="font-size:.85rem;color:var(--text-2);">분 전에 알림</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">알람 받을 근무지</label>
+              <div class="duty-chips" id="chAlarmPlaces"></div>
+              <div class="duty-actions" style="margin-top:6px;">
+                <button class="ch-btn" type="button" onclick="chAlarmPlacesAll(true)">모두 선택</button>
+                <button class="ch-btn" type="button" onclick="chAlarmPlacesAll(false)">모두 해제</button>
+              </div>
+              <div class="field-hint">체크를 끈 근무지는 알람이 울리지 않습니다. 휴식 표시된 행(대기·식사·휴식)은 원래 알람이 없습니다.</div>
+            </div>
+            <button class="ch-btn" type="button" onclick="requestAlarmPermission()" style="width:100%;margin-bottom:6px;">휴대폰 알림 권한 허용</button>
+            <div class="ch-preview" id="chAlarmPreview"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="duty-save-big" onclick="saveDutySettings()">근무 설정 저장</button>
+    </div>
+  </div><!-- /#screen-duty -->
+
   <!-- ════ 설정 화면 ════ -->
   <div class="screen" id="screen-settings">
     <div class="app">
@@ -2477,7 +2760,6 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
     <!-- 모바일 탭 -->
     <div class="tab-bar" id="tabBar">
       <button class="tab-btn active" onclick="switchTab('workplace')">근무지</button>
-      <button class="tab-btn" onclick="switchTab('duty')">근무표</button>
       <button class="tab-btn" onclick="switchTab('rate')">단가</button>
       <button class="tab-btn" onclick="switchTab('misc')">기타</button>
     </div>
@@ -2772,67 +3054,11 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
           </label>
         </div>
 
-        <!-- ══════ 시청 교대근무 추가 설정 ══════ -->
-        <div class="section-label">시청 교대근무 추가 설정</div>
-
-        <!-- ① 의회지원 표기 -->
-        <div class="toggle-row">
-          <div>
-            <div class="toggle-label">의회지원 표기</div>
-            <div class="toggle-desc">윤번 3번째마다 달력에 "의회" 표시<br>(자동 윤번만 카운트, 수동으로 넣은 윤번 지원은 제외)</div>
-          </div>
-          <label class="toggle">
-            <input type="checkbox" id="chUseCouncil" onchange="onCityhallToggle()">
-            <span class="toggle-track"></span>
-          </label>
+        <div class="section-label">시청 근무 스케줄</div>
+        <div class="field-hint" style="background:var(--accent-bg);color:var(--accent-t);padding:8px 10px;border-radius:8px;">
+          근무지·번호 순환, 의회지원, 근무표, 근무 알람은 하단 <b>근무</b> 화면의 <b>⚙ 근무 설정</b>에서 합니다.
+          <button class="ch-btn" type="button" style="width:100%;margin-top:8px;" onclick="openDutySettings()">⚙ 근무 설정 열기</button>
         </div>
-        <div id="chCouncilDetail" style="display:none; padding:8px 0 4px;">
-          <div class="field">
-            <label class="field-label">의회지원 기준일</label>
-            <input class="field-input" id="chCouncilAnchor" type="date">
-            <div class="field-hint">가장 최근에 의회지원을 섰던 윤번 날짜. 이 날부터 윤번 3번째마다 의회지원으로 표시합니다. (윤번 사용이 켜져 있어야 함)</div>
-          </div>
-        </div>
-
-        <!-- ② 근무지·근무번호 표기 -->
-        <div class="toggle-row">
-          <div>
-            <div class="toggle-label">근무지·근무번호 표기</div>
-            <div class="toggle-desc">현관 1주 · 후문 1주 순환, 2주마다 번호 1 → 3 → 2 → 1<br>근무일에 "현관1", "후문3" 식으로 표시</div>
-          </div>
-          <label class="toggle">
-            <input type="checkbox" id="chUsePost" onchange="onCityhallToggle()">
-            <span class="toggle-track"></span>
-          </label>
-        </div>
-        <div id="chPostDetail" style="display:none; padding:8px 0 4px;">
-          <div class="field">
-            <label class="field-label">기준일</label>
-            <input class="field-input" id="chPostAnchor" type="date">
-            <div class="field-hint">이 날짜가 속한 주(월~일)의 근무지·번호를 아래에 입력하세요.</div>
-          </div>
-          <div class="field">
-            <label class="field-label">기준 주 근무지</label>
-            <select class="field-input" id="chPostLoc">
-              <option value="현관">현관(정문)</option>
-              <option value="후문">후문</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="field-label">기준 주 근무번호</label>
-            <select class="field-input" id="chPostNum">
-              <option value="1">1번</option>
-              <option value="2">2번</option>
-              <option value="3">3번</option>
-              <option value="조장">조장 (번호 고정)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field-hint" style="background:var(--accent-bg);color:var(--accent-t);padding:8px 10px;border-radius:8px;margin-top:6px;">
-          근무 시간 알람과 근무표(평일·휴일 / 현관·후문) 편집은 상단 <b>근무표</b> 탭에 있습니다.
-        </div>
-        <!-- ══════ 시청 교대근무 추가 설정 끝 ══════ -->
 
         </div>
         <!-- ══════ 교대반 전용 설정 끝 ══════ -->
@@ -2864,67 +3090,6 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
 
       </div>
     </div>
-  </div>
-
-  <!-- ════════════════════════════════
-       탭 2 — 근무표 (시청 교대근무: 근무 시간 알람 · 근무표 편집)
-  ════════════════════════════════ -->
-  <div class="tab-panel" id="panel-duty">
-
-    <div class="card">
-      <div class="card-head"><span class="card-title">근무 시간 알람</span></div>
-      <div class="card-body">
-        <div class="toggle-row" style="border-bottom:none;">
-          <div>
-            <div class="toggle-label">근무 시간 알람</div>
-            <div class="toggle-desc">아래 근무표 기준, 근무지 이동 전 알림<br>(앱이 열려 있을 때만 · 근무지 탭의 근무지·번호 표기 필요)</div>
-          </div>
-          <label class="toggle">
-            <input type="checkbox" id="chUseAlarm" onchange="onCityhallToggle()">
-            <span class="toggle-track"></span>
-          </label>
-        </div>
-        <div id="chAlarmDetail" style="display:none; padding:8px 0 4px;">
-          <div class="field">
-            <label class="field-label">알람 시각</label>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <input class="field-input" id="chAlarmLead" type="number" min="0" max="60" value="5" style="width:96px;">
-              <span style="font-size:.85rem;color:var(--text-2);">분 전에 알림</span>
-            </div>
-          </div>
-          <button class="ch-btn" type="button" onclick="requestAlarmPermission()" style="width:100%;margin-bottom:6px;">휴대폰 알림 권한 허용</button>
-          <div class="field-hint">휴식 표시된 행(대기·식사·휴식)은 알람에서 제외 · 같은 근무지가 이어지면 1회만 울림. 저장 후 반영됩니다.</div>
-          <div class="ch-preview" id="chAlarmPreview"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <span class="card-title">근무표 편집</span>
-        <span style="font-size:.72rem;color:var(--text-3);">교대반(시청) 전용</span>
-      </div>
-      <div class="card-body">
-        <div class="duty-seg-row" id="chSegDay"></div>
-        <div class="duty-seg-row" id="chSegLoc"></div>
-        <div class="duty-seg-row" id="chSegShift"></div>
-        <div class="duty-info" id="chDutyInfo"></div>
-        <label class="duty-mine-tog">
-          <input type="checkbox" id="chOnlyMine" onchange="renderDutyEditor()"> 이번 주 내 번호 행만 보기
-        </label>
-        <div id="chDutyRows"></div>
-        <div class="duty-actions">
-          <button class="ch-btn" type="button" onclick="chAddRow()">＋ 행 추가</button>
-          <button class="ch-btn" type="button" onclick="chSortCurrent()">시간순 정렬</button>
-          <button class="ch-btn" type="button" onclick="chResetCurrent()">이 표 기본값으로</button>
-        </div>
-        <div class="field-hint" style="margin-top:8px;">
-          시간은 24시간제(예: <b>17:40</b>, 숫자만 <b>1740</b>도 가능). 근무자는 쉼표로 구분(예: <b>1,조장</b>). 종료를 비우면 그 시각의 업무(순찰 등)로 봅니다.
-          야간 표에서 12:00 이전 시각은 다음날 새벽입니다. 편집 후 상단 <b>저장</b>을 눌러야 알람·달력에 반영됩니다.
-        </div>
-      </div>
-    </div>
-
   </div>
 
   <!-- ════════════════════════════════
@@ -3253,6 +3418,9 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
   <button class="nav-btn" id="nav-calendar" onclick="goScreen('calendar')">
     <span class="nav-icon">📅</span>월현황
   </button>
+  <button class="nav-btn" id="nav-duty" onclick="goScreen('duty')">
+    <span class="nav-icon">🕘</span>근무
+  </button>
   <button class="nav-btn" id="nav-report" onclick="goScreen('report')">
     <span class="nav-icon">📋</span>정산
   </button>
@@ -3311,12 +3479,12 @@ let myGrade = "경사";
 // ════════════════════════════════════════
 function switchTab(name) {
   document.querySelectorAll('.tab-btn').forEach((b, i) => {
-    const names = ['workplace', 'duty', 'rate', 'misc'];
+    const names = ['workplace', 'rate', 'misc'];
     b.classList.toggle('active', names[i] === name);
   });
   document.querySelectorAll('.tab-panel').forEach(p => {
     p.classList.toggle('active', p.id === 'panel-' + name);
-  });  if (name === 'duty') { try { renderDutyEditor(); renderCityhallPreview(); } catch (e) {} }
+  });
 }
 
 
@@ -4508,7 +4676,12 @@ function collectConfig() {
           postNum:       document.getElementById('chPostNum')?.value || '1',
           useAlarm:      document.getElementById('chUseAlarm')?.checked || false,
           alarmLead:     chLeadMin({ alarmLead: document.getElementById('chAlarmLead')?.value }),
-          tables:        chTablesToSave(),
+          numOrder:      chNumOrder({ numOrder: document.getElementById('chNumOrder')?.value }).join(','),
+          numEvery:      document.getElementById('chNumEvery')?.value === 'week' ? 'week' : 'cycle',
+          alarmOff:      [...chAlarmOffDraft],
+          useRoundDC:    !!document.getElementById('chUseRoundDC')?.checked,
+          roundNum:      document.getElementById('chRoundNum')?.value || '1',
+          sheets:        chSheetsToSave(),
         },
         dayteam: {
           allowException: document.getElementById('dayteamAllowException')?.checked || false,
@@ -4761,8 +4934,13 @@ function _applyConfig(c) {
       setV('chPostNum', ch.postNum || '1');
       setC('chUseAlarm', ch.useAlarm);
       setV('chAlarmLead', chLeadMin(ch));
+      setV('chNumOrder', chNumOrder(ch).join(','));
+      setV('chNumEvery', ch.numEvery === 'week' ? 'week' : 'cycle');
+      setC('chUseRoundDC', ch.useRoundDC ?? !!ch.usePost);
+      setV('chRoundNum', ch.roundNum || '1');
       chDraftInit(ch);
       onCityhallToggle();
+      renderPostPreview();
       renderDutyEditor();
       onRoundToggle();
       updateWpPreview();
@@ -4798,7 +4976,7 @@ function _applyConfig(c) {
 // 화면 전환
 // ════════════════════════════════════════
 
-const SCREENS = ['onboard', 'calendar', 'report', 'settings'];
+const SCREENS = ['onboard', 'calendar', 'duty', 'report', 'settings'];
 
 function goScreen(name) {
   SCREENS.forEach(s => {
@@ -4818,6 +4996,7 @@ function goScreen(name) {
   if (botNav) botNav.style.display = isOnboard ? 'none' : '';
 
   if (name === 'calendar') renderCal();
+  if (name === 'duty') { try { renderDuty(); } catch (e) { console.warn('근무 화면 렌더 실패:', e); } }
   if (name === 'report') {
     reportYear  = calYear;
     reportMonth = calMonth;
@@ -5485,107 +5664,87 @@ function isRoundDay(dateStr, round, patternAnchor, sequence, excl) {
 //                   postLoc('현관'|'후문'), postNum('1'|'2'|'3'|'조장'), useAlarm }
 // ════════════════════════════════════════
 
-/* ── 근무표 데이터 (첨부 근무표 2026-12 기준) ──
- * 항목: { s:시작, e:종료(없으면 시각 지정 업무), p:근무지, w:[근무자], rest:대기·식사·휴식 }
- * 야간표에서 12:00 이전 시각은 다음날 새벽으로 처리 */
-const CH_SLOTS_DAY = ['08:15','08:45','09:15','09:45','10:15','10:45','11:15','11:45','12:15',
-  '12:45','13:15','13:45','14:15','14:45','15:15','15:45','16:15','16:45','17:15'];
-
-function _chGrid(places, rows) {
-  const out = [];
-  rows.forEach((row, i) => {
-    row.forEach((cellTxt, c) => {
-      if (!cellTxt) return;
-      out.push({ s: CH_SLOTS_DAY[i], e: CH_SLOTS_DAY[i + 1], p: places[c].p,
-                 w: cellTxt.split(','), rest: !!places[c].rest });
-    });
-  });
-  return out;
-}
-
-const CH_FRONT_DAY = _chGrid(
-  [{ p: '현관 out' }, { p: '현관 in' }, { p: '대기', rest: true }, { p: '점심식사', rest: true }],
-  [
-    ['1','2','3,조장',''], ['2','3','1,조장',''], ['3','조장','1,2',''], ['조장','1','2,3',''],
-    ['1','2','3,조장',''], ['2','3','1,조장',''], ['3','조장','','1,2'], ['조장','3','','1,2'],
-    ['1','2','','3,조장'], ['2','1','','3,조장'], ['3','조장','1,2',''], ['조장','1','2,3',''],
-    ['1','2','3,조장',''], ['2','3','1,조장',''], ['3','조장','1,2',''], ['조장','1','2,3',''],
-    ['1','2','3,조장',''], ['2','3','1,조장',''],
-  ]);
-
-const CH_REAR_DAY = _chGrid(
-  [{ p: '북문' }, { p: '후문' }, { p: '민원동' }, { p: '대기 및 식사', rest: true }],
-  [
-    ['1','2','3','조장'], ['조장','1','2','3'], ['3','조장','1','2'], ['2','3','조장','1'],
-    ['1','2','3','조장'], ['조장','1','2','3'], ['3','조장','','1,2'], ['조장','3','','1,2'],
-    ['1','2','','3,조장'], ['2','1','','3,조장'], ['3','2','1','조장'], ['조장','3','2','1'],
-    ['1','조장','3','2'], ['2','1','조장','3'], ['3','2','1','조장'], ['조장','3','2','1'],
-    ['1','조장','3','2'], ['2','1','조장','3'],
-  ]);
-
-const CH_FRONT_NIGHT = [
-  { s:'17:15', e:'17:40', p:'현관 out', w:['1'] },
-  { s:'17:40', e:'18:00', p:'현관 out', w:['2'] },
-  { s:'18:10',            p:'9근무(~퇴청)', w:['1'] },
-  { s:'18:00', e:'18:20', p:'5초소', w:['3'] },
-  { s:'18:20', e:'20:00', p:'의회', w:['3'] },
-  { s:'17:50', e:'18:50', p:'동문', w:['조장'] },
-  { s:'18:50', e:'19:30', p:'동문(폐쇄)', w:['1'] },
-  { s:'20:30', e:'21:00', p:'대기실 청소 및 침구세팅', w:['3'] },
-  { s:'20:00', e:'22:00', p:'의회(폐쇄)', w:['2'] },
-  { s:'21:00', e:'02:30', p:'대기 및 휴식', w:['3','조장'], rest:true },
-  { s:'01:00',            p:'순찰', w:['1'] },
-  { s:'02:00',            p:'순찰', w:['2'] },
-  { s:'02:30', e:'06:30', p:'대기 및 휴식', w:['1','2'], rest:true },
-  { s:'03:00',            p:'순찰', w:['조장'] },
-  { s:'04:00',            p:'순찰', w:['3'] },
-  { s:'06:50', e:'07:30', p:'동문(개방)', w:['반장'] },
-  { s:'07:30', e:'08:15', p:'동문', w:['조장'] },
-  { s:'07:30', e:'07:50', p:'현관 out', w:['1'] },
-  { s:'07:50', e:'08:15', p:'현관 out', w:['2'] },
-  { s:'07:30', e:'08:15', p:'9근무', w:['3'] },
-];
-
-const CH_REAR_NIGHT = [
-  { s:'17:15', e:'18:00', p:'북문', w:['1'] },
-  { s:'17:15', e:'18:00', p:'후문', w:['2','조장'] },
-  { s:'17:15', e:'18:00', p:'민원동', w:['3'] },
-  { s:'18:00',            p:'신한은행 후문폐문', w:['조장'] },
-  { s:'18:00', e:'18:30', p:'북문', w:['조장'] },
-  { s:'18:00', e:'18:30', p:'민원동', w:['2'] },
-  { s:'18:00', e:'18:30', p:'후문', w:['1','3'] },
-  { s:'18:30',            p:'민원동·정문(폐문)', w:['2'] },
-  { s:'18:30', e:'19:00', p:'북문', w:['1'] },
-  { s:'19:00', e:'19:30', p:'북문(폐문)', w:['3'] },
-  { s:'19:00',            p:'순찰', w:['1'] },
-  { s:'20:00',            p:'순찰', w:['2'] },
-  { s:'21:00', e:'02:30', p:'대기 및 휴식', w:['1','2'], rest:true },
-  { s:'22:00',            p:'순찰', w:['3'] },
-  { s:'23:00',            p:'순찰', w:['조장'] },
-  { s:'07:00', e:'07:30', p:'북문(개방)·신한은행 개방', w:['1'] },
-  { s:'07:30', e:'08:15', p:'북문', w:['2'] },
-  { s:'07:00', e:'07:45', p:'민원동(개방)', w:['조장'] },
-  { s:'07:45', e:'08:15', p:'민원동', w:['3'] },
-];
-
-/** 정문 주말(토·일·공휴일) 근무표 — 주간 08:00~17:00 시작분, 나머지는 야간 */
-const CH_FRONT_HOLIDAY = [
-  { s:'08:00', e:'11:00', p:'의회', w:['1'] },
-  { s:'08:00', e:'11:00', p:'현관', w:['2','조장'] },
-  { s:'08:00', e:'11:00', p:'대기실', w:['3'], rest:true },
-  { s:'11:00', e:'14:00', p:'의회', w:['2'] },
-  { s:'11:00', e:'14:00', p:'현관', w:['3','조장'] },
-  { s:'11:00', e:'14:00', p:'대기실', w:['1'], rest:true },
-  { s:'14:00', e:'17:00', p:'의회', w:['3'] },
-  { s:'14:00', e:'17:00', p:'현관', w:['1','조장'] },
-  { s:'14:00', e:'17:00', p:'대기실', w:['2'], rest:true },
-  { s:'17:00', e:'20:00', p:'의회', w:['1'] },
-  { s:'20:30', e:'21:00', p:'대기실 청소 및 침구세팅', w:['3'] },
-  { s:'20:00', e:'02:30', p:'현관', w:['1','2'] },
-  { s:'21:00',            p:'대기실(휴식)', w:['3','조장'], rest:true },
-  { s:'02:30',            p:'대기실(휴식)', w:['1','2'], rest:true },
-  { s:'07:00', e:'08:00', p:'의회', w:['3'] },
-];
+/* ── 근무표 데이터 (첨부 근무표 2026-12 기준) — 표(시트) 형식 ──
+ * grid(시간표형): 시작~종료를 단위시간으로 나눈 칸 × 근무지 열, 칸마다 근무자 (주간·주말·데이터센터)
+ * list(목록형):   시각별 근무지·할일·근무자 (시각이 불규칙한 야간 근무)
+ * auto: true 인 표는 기본값을 만들 때 근무자 순번대로 자동 배치 */
+const _chG = rows => rows.map(r => r.map(c => (c ? c.split(',') : [])));
+const _chL = (s, e, p, w, task = '', rest = false) => ({ s, e, p, task, w: w ? w.split(',') : [], rest });
+const CH_DEF_SHEETS_RAW = {
+  // ── 정문(현관) 평일 ──
+  '현관|평일|주간': { type: 'grid', start: '08:15', end: '17:15', unit: 30, workers: ['1', '2', '3', '조장'], dir: 'fwd',
+    cols: [{ name: '현관 out' }, { name: '현관 in' }, { name: '대기', rest: true }, { name: '점심식사', rest: true }],
+    cells: _chG([
+      ['1','2','3,조장',''], ['2','3','1,조장',''], ['3','조장','1,2',''], ['조장','1','2,3',''],
+      ['1','2','3,조장',''], ['2','3','1,조장',''], ['3','조장','','1,2'], ['조장','3','','1,2'],
+      ['1','2','','3,조장'], ['2','1','','3,조장'], ['3','조장','1,2',''], ['조장','1','2,3',''],
+      ['1','2','3,조장',''], ['2','3','1,조장',''], ['3','조장','1,2',''], ['조장','1','2,3',''],
+      ['1','2','3,조장',''], ['2','3','1,조장',''],
+    ]) },
+  '현관|평일|야간': { type: 'list', unit: 30, workers: ['1', '2', '3', '조장', '반장'],
+    memo: '※ 19시까지 1번 퇴청 안 할 시 조장 동문 폐쇄 · 1번 근무자 북문 교대(X), 9근무 교대(O)',
+    rows: [
+      _chL('17:15','17:40','현관 out','1'), _chL('17:40','18:00','현관 out','2'),
+      _chL('17:50','18:50','동문','조장'), _chL('18:00','18:20','5초소','3'),
+      _chL('18:10','','9근무','1','퇴청 시까지'), _chL('18:20','20:00','의회','3'),
+      _chL('18:50','19:30','동문','1','폐쇄'), _chL('20:00','22:00','의회','2','폐쇄'),
+      _chL('20:30','21:00','대기실','3','청소 및 침구세팅'), _chL('21:00','02:30','대기','3,조장','휴식',true),
+      _chL('23:30','','신한은행','','서문 폐문'), _chL('01:00','','순찰','1'), _chL('02:00','','순찰','2'),
+      _chL('02:30','06:30','대기','1,2','휴식',true), _chL('03:00','','순찰','조장'), _chL('04:00','','순찰','3'),
+      _chL('06:50','07:30','동문','반장','개방'), _chL('07:30','08:15','동문','조장'),
+      _chL('07:30','07:50','현관 out','1'), _chL('07:30','08:15','9근무','3'), _chL('07:50','08:15','현관 out','2'),
+    ] },
+  // ── 정문(현관) 주말·공휴일 (토요일·일요일 동일) ──
+  '현관|휴일|주간': { type: 'grid', start: '08:00', end: '17:00', unit: 60, workers: ['1', '2', '3', '조장'], dir: 'fwd',
+    cols: [{ name: '의회' }, { name: '현관' }, { name: '대기실', rest: true }],
+    cells: _chG([
+      ['1','2,조장','3'], ['1','2,조장','3'], ['1','2,조장','3'],
+      ['2','3,조장','1'], ['2','3,조장','1'], ['2','3,조장','1'],
+      ['3','1,조장','2'], ['3','1,조장','2'], ['3','1,조장','2'],
+    ]) },
+  '현관|휴일|야간': { type: 'list', unit: 30, workers: ['1', '2', '3', '조장'],
+    rows: [
+      _chL('17:00','20:00','의회','1'), _chL('20:00','02:30','현관','1,2'),
+      _chL('20:30','21:00','대기실','3','청소 및 침구세팅'), _chL('21:00','','대기실','3,조장','휴식',true),
+      _chL('02:30','','대기실','1,2','휴식',true), _chL('07:00','08:00','의회','3'),
+    ] },
+  // ── 후문 평일 ──
+  '후문|평일|주간': { type: 'grid', start: '08:15', end: '17:15', unit: 30, workers: ['1', '2', '3', '조장'], dir: 'rev',
+    cols: [{ name: '북문' }, { name: '후문' }, { name: '민원동' }, { name: '대기 및 식사', rest: true }],
+    cells: _chG([
+      ['1','2','3','조장'], ['조장','1','2','3'], ['3','조장','1','2'], ['2','3','조장','1'],
+      ['1','2','3','조장'], ['조장','1','2','3'], ['3','조장','','1,2'], ['조장','3','','1,2'],
+      ['1','2','','3,조장'], ['2','1','','3,조장'], ['3','2','1','조장'], ['조장','3','2','1'],
+      ['1','조장','3','2'], ['2','1','조장','3'], ['3','2','1','조장'], ['조장','3','2','1'],
+      ['1','조장','3','2'], ['2','1','조장','3'],
+    ]) },
+  '후문|평일|야간': { type: 'list', unit: 30, workers: ['1', '2', '3', '조장'],
+    memo: '※ 북문에서 후문으로 교대 오기 전 후문 근무자 민원동 교대 금지',
+    rows: [
+      _chL('17:15','18:00','북문','1'), _chL('17:15','18:00','후문','2,조장'), _chL('17:15','18:00','민원동','3'),
+      _chL('18:00','','신한은행','조장','후문 폐문'), _chL('18:00','18:30','북문','조장'),
+      _chL('18:00','18:30','민원동','2'), _chL('18:00','18:30','후문','1,3'),
+      _chL('18:30','','민원동·정문','2','폐문'), _chL('18:30','19:00','북문','1'),
+      _chL('19:00','19:30','북문','3','폐문'), _chL('19:00','','순찰','1'), _chL('20:00','','순찰','2'),
+      _chL('21:00','02:30','대기','1,2','휴식',true), _chL('22:00','','순찰','3'), _chL('23:00','','순찰','조장'),
+      _chL('07:00','07:30','북문','1','개방 · 신한은행 개방'), _chL('07:00','07:45','민원동','조장','개방'),
+      _chL('07:30','08:15','북문','2'), _chL('07:45','08:15','민원동','3'),
+    ] },
+  // ── 후문 토요일: 08:15~12:00 민원동만 순번대로 ──
+  '후문|토요일|주간': { type: 'grid', start: '08:15', end: '12:00', unit: 30, workers: ['1', '2', '3', '조장'], dir: 'fwd',
+    cols: [{ name: '민원동' }], auto: true },
+  '후문|토요일|야간': { type: 'list', unit: 30, workers: ['1', '2', '3', '조장'], rows: [] },
+  // ── 후문 일요일·공휴일: 후문 + 대기 순번 ──
+  '후문|휴일|주간': { type: 'grid', start: '08:15', end: '17:15', unit: 60, workers: ['1', '2', '3', '조장'], dir: 'fwd',
+    cols: [{ name: '후문' }, { name: '대기', rest: true }], auto: true },
+  '후문|휴일|야간': { type: 'list', unit: 30, workers: ['1', '2', '3', '조장'], rows: [] },
+  // ── 윤번: 데이터센터 08:00~17:00, 1시간씩 순번 (의회지원 1인은 현재 알람 없음) ──
+  '데이터센터|윤번|주간': { type: 'grid', start: '08:00', end: '17:00', unit: 60, workers: ['1', '2', '3'], dir: 'fwd',
+    cols: [{ name: '데이터센터' }, { name: '대기', rest: true }], auto: true },
+};
+// 정문 토요일 = 정문 주말 근무표
+CH_DEF_SHEETS_RAW['현관|토요일|주간'] = CH_DEF_SHEETS_RAW['현관|휴일|주간'];
+CH_DEF_SHEETS_RAW['현관|토요일|야간'] = CH_DEF_SHEETS_RAW['현관|휴일|야간'];
 
 const CH_ALARM_LEAD_MIN = 5;  // 알람: 근무 시작 5분 전
 
@@ -5611,18 +5770,26 @@ function chIsHoliday(ds) {
 }
 
 /* ── ② 근무지·근무번호 ──
- * 현관 1주 → 후문 1주(2주 한 바퀴), 한 바퀴 끝날 때마다 번호 1 → 3 → 2 → 1. 조장은 번호 고정. */
+ * 현관 1주 ↔ 후문 1주 순환. 번호는 설정한 순서(기본 1 → 3 → 2)대로,
+ * 기본은 현관·후문 한 바퀴(2주)마다, 설정에 따라 매주 바뀜. 조장은 번호 고정. */
+const CH_ROT_LOCS  = ['현관', '후문'];
 const CH_NUM_ORDER = ['1', '3', '2'];
+function chNumOrder(ch) {
+  const arr = String(ch?.numOrder || '').split(/[^123]+/).filter(x => ['1', '2', '3'].includes(x));
+  const uniq = [...new Set(arr)];
+  return uniq.length ? uniq : CH_NUM_ORDER.slice();
+}
 function chPostOn(ds, ch) {
   if (!ch?.usePost || !ch.postAnchor) return null;
   const k = chWeekDiff(ch.postAnchor, ds);
-  const loc0 = ch.postLoc === '후문' ? 1 : 0;
-  const loc  = ['현관', '후문'][_chMod(loc0 + k, 2)];
+  const loc0 = Math.max(0, CH_ROT_LOCS.indexOf(ch.postLoc));
+  const loc  = CH_ROT_LOCS[_chMod(loc0 + k, CH_ROT_LOCS.length)];
   let num = ch.postNum || '1';
   if (num !== '조장') {
-    const pairs = Math.floor((k + loc0) / 2); // 현관으로 돌아올 때마다 +1
-    const i0 = Math.max(0, CH_NUM_ORDER.indexOf(num));
-    num = CH_NUM_ORDER[_chMod(i0 + pairs, 3)];
+    const order = chNumOrder(ch);
+    const steps = ch.numEvery === 'week' ? k : Math.floor((k + loc0) / CH_ROT_LOCS.length); // 기본: 현관으로 돌아올 때마다 +1
+    const i0 = Math.max(0, order.indexOf(num));
+    num = order[_chMod(i0 + steps, order.length)];
   }
   return { loc, num };
 }
@@ -5674,42 +5841,127 @@ const _chToMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 +
 const _chFmt   = min => { const x = _chMod(min, 1440); return `${String(Math.floor(x / 60)).padStart(2,'0')}:${String(x % 60).padStart(2,'0')}`; };
 
 /** 근무일 하루(근무 시작일 기준)의 알람 목록 */
-/* ── 근무표 (기본값 + 사용자 편집본) ──
- * 키: '현관|평일|주간' 형식 (근무지 현관/후문 · 평일/휴일 · 주간/야간) — 8개 표
- * 사용자 편집본은 workplace.cityhall.tables 에 저장(기본값과 같으면 null) */
-const CH_LOCS = ['현관', '후문'], CH_DAYS = ['평일', '휴일'], CH_SHIFTS = ['주간', '야간'];
-const chTableKey = (loc, day, shift) => `${loc}|${day}|${shift}`;
-function _chNormRow(e) {
-  const w = Array.isArray(e.w) ? e.w : String(e.w || '').split(/[,·\s]+/);
-  return { s: e.s || '', e: e.e || '', p: e.p || '', w: w.map(x => String(x).trim()).filter(Boolean), rest: !!e.rest };
+/* ── 근무표 엔진 (표 → 근무 항목) ──
+ * 키: '현관|평일|주간' (근무지 현관/후문 · 평일/토요일/휴일 · 주간/야간), 데이터센터는 '데이터센터|윤번|주간' 하나
+ * 사용자 편집본은 workplace.cityhall.sheets 에 저장(기본값과 같은 표는 저장 안 함 → 기본값 따라감) */
+const CH_LOCS = ['현관', '후문', '의회', '데이터센터'];
+const CH_SHEET_LOCS = ['현관', '후문', '데이터센터'];      // 근무표가 있는 근무지 (의회지원은 현재 근무표·알람 없음)
+const CH_DAYS = ['평일', '토요일', '휴일'], CH_SHIFTS = ['주간', '야간'];
+const CH_LOC_SHORT = { '현관': '현관', '후문': '후문', '의회': '의회', '데이터센터': '데이터' };
+const CH_DC_KEY = '데이터센터|윤번|주간';
+const chTableKey = (loc, day, shift) => loc === '데이터센터' ? CH_DC_KEY : `${loc}|${day}|${shift}`;
+/** 날짜 구분: 일요일·공휴일=휴일, 토요일=토요일, 나머지=평일 */
+function chDayType(ds) {
+  const [y, m, d] = ds.split('-').map(Number);
+  const dow = new Date(y, m - 1, d).getDay();
+  if (dow === 0 || getHolidayType(ds)) return '휴일';
+  if (dow === 6) return '토요일';
+  return '평일';
 }
-let _chDefaultTablesCache = null;
-function chDefaultTables() {
-  if (!_chDefaultTablesCache) {
-    const isHolDay = e => e.s >= '08:00' && e.s < '17:00';
-    _chDefaultTablesCache = {
-      [chTableKey('현관','평일','주간')]: CH_FRONT_DAY,
-      [chTableKey('현관','평일','야간')]: CH_FRONT_NIGHT,
-      [chTableKey('후문','평일','주간')]: CH_REAR_DAY,
-      [chTableKey('후문','평일','야간')]: CH_REAR_NIGHT,
-      [chTableKey('현관','휴일','주간')]: CH_FRONT_HOLIDAY.filter(isHolDay),
-      [chTableKey('현관','휴일','야간')]: CH_FRONT_HOLIDAY.filter(e => !isHolDay(e)),
-      [chTableKey('후문','휴일','주간')]: [],   // 후문 주말 근무표 없음 → 비워 둠(알람 없음)
-      [chTableKey('후문','휴일','야간')]: [],
-    };
-    Object.keys(_chDefaultTablesCache).forEach(k => {
-      _chDefaultTablesCache[k] = _chDefaultTablesCache[k].map(_chNormRow);
+const _chDayArg = x => (x === true ? '휴일' : (x === false || x == null) ? '평일' : x);
+const _chSplitW = w => (Array.isArray(w) ? w : String(w || '').split(/[,·\s]+/)).map(x => String(x).trim()).filter(Boolean);
+function _chNormRow(e) {
+  return { s: e.s || '', e: e.e || '', p: e.p || '', task: e.task || '', w: _chSplitW(e.w), rest: !!e.rest };
+}
+const chEntryLabel = e => `${e.p}${e.task ? ' — ' + e.task : ''}`;
+function _chNormSheet(sh) {
+  sh = sh || {};
+  const unit = Math.max(10, parseInt(sh.unit, 10) || 30);
+  const workers = _chSplitW(sh.workers).length ? _chSplitW(sh.workers) : ['1', '2', '3', '조장'];
+  if (sh.type === 'list') {
+    return { type: 'list', unit, workers, memo: sh.memo || '', rows: (sh.rows || []).map(_chNormRow) };
+  }
+  const cols = (sh.cols || [{ name: '근무지' }]).map(c => ({ name: String(c.name || '근무지'), rest: !!c.rest }));
+  const out = { type: 'grid', start: sh.start || '08:00', end: sh.end || '17:00', unit, workers,
+    dir: sh.dir === 'rev' ? 'rev' : 'fwd', cols, memo: sh.memo || '',
+    cells: (sh.cells || []).map(r => cols.map((_, j) => _chSplitW(r?.[j]))) };
+  chFitCells(out);
+  return out;
+}
+/** 시간표형 칸 목록 — 시작~종료를 단위로 나눔(마지막 칸은 종료에서 끊음) */
+function chSlots(sh) {
+  const st = _chToMin(sh.start || '08:00');
+  let en = _chToMin(sh.end || '17:00');
+  if (en <= st) en += 1440;
+  const u = Math.max(10, sh.unit || 30);
+  const out = [];
+  for (let t = st; t < en && out.length < 200; t += u) out.push({ s: _chFmt(t), e: _chFmt(Math.min(t + u, en)), sMin: t });
+  return out;
+}
+/** 칸 수를 시간에 맞춤 — 늘어나면 기존 배치를 순서대로 반복, 줄면 뒤를 자름 (단위·시작·종료 변경 연동) */
+function chFitCells(sh) {
+  if (sh.type !== 'grid') return sh;
+  const n = chSlots(sh).length, old = sh.cells || [];
+  const cells = [];
+  for (let i = 0; i < n; i++) {
+    const src = old.length ? old[i < old.length ? i : i % old.length] : [];
+    cells.push(sh.cols.map((_, j) => (src?.[j] || []).slice()));
+  }
+  sh.cells = cells;
+  return sh;
+}
+/** 순번 자동 배치 — 칸마다 근무자가 한 칸씩 이동, 근무 칸에 못 들어간 사람은 첫 대기 열로
+ *  fwd: ← 방향(정문식: 현관 out → 대기 → in), rev: → 방향(후문식: 북문 → 후문 → 민원동 → 대기) */
+function chAutoFill(sh) {
+  if (sh.type !== 'grid') return sh;
+  const order = sh.workers, n = order.length;
+  const work = sh.cols.map((c, j) => (c.rest ? -1 : j)).filter(j => j >= 0);
+  const restCol = sh.cols.findIndex(c => c.rest);
+  sh.cells = chSlots(sh).map((_, i) => {
+    const row = sh.cols.map(() => []);
+    if (!n) return row;
+    const used = new Set();
+    work.forEach((j, k) => {
+      const w = order[sh.dir === 'rev' ? ((k - i) % n + n) % n : (i + k) % n];
+      row[j] = [w];
+      used.add(w);
+    });
+    if (restCol >= 0) row[restCol] = order.filter(w => !used.has(w));
+    return row;
+  });
+  return sh;
+}
+/** 표 → 근무 항목 [{s, e, p, task, w, rest}] */
+function chSheetEntries(sh) {
+  if (!sh) return [];
+  if (sh.type === 'list') return (sh.rows || []).map(_chNormRow);
+  const out = [];
+  chSlots(sh).forEach((sl, i) => sh.cols.forEach((c, j) => {
+    const w = sh.cells?.[i]?.[j] || [];
+    if (w.length) out.push({ s: sl.s, e: sl.e, p: c.name, task: '', w: w.slice(), rest: !!c.rest });
+  }));
+  return out;
+}
+let _chDefaultSheetsCache = null;
+function chDefaultSheets() {
+  if (!_chDefaultSheetsCache) {
+    _chDefaultSheetsCache = {};
+    Object.entries(CH_DEF_SHEETS_RAW).forEach(([k, raw]) => {
+      const sh = _chNormSheet(JSON.parse(JSON.stringify(raw)));
+      if (raw.auto) chAutoFill(sh);
+      _chDefaultSheetsCache[k] = sh;
     });
   }
-  return JSON.parse(JSON.stringify(_chDefaultTablesCache));
+  return JSON.parse(JSON.stringify(_chDefaultSheetsCache));
 }
-/** 적용할 근무표: 사용자 편집본이 있는 표는 그것, 없는 표는 기본값 */
-function chGetTables(ch) {
-  const t = chDefaultTables();
-  const saved = ch?.tables;
+/** 적용할 근무표(표 형식): 기본값 위에 사용자 편집본(cityhall.sheets)의 표만 덮어씀 */
+function chGetSheets(ch) {
+  const t = chDefaultSheets();
+  const saved = ch?.sheets;
   if (saved && typeof saved === 'object') {
-    Object.keys(t).forEach(k => { if (Array.isArray(saved[k])) t[k] = saved[k].map(_chNormRow); });
+    Object.keys(saved).forEach(k => { if (saved[k] && typeof saved[k] === 'object') t[k] = _chNormSheet(saved[k]); });
   }
+  return t;
+}
+/** 근무 항목 형식 근무표 (키 → 항목 목록) */
+function chDefaultTables() {
+  const s = chDefaultSheets(), t = {};
+  Object.keys(s).forEach(k => { t[k] = chSheetEntries(s[k]); });
+  return t;
+}
+function chGetTables(ch) {
+  const s = chGetSheets(ch), t = {};
+  Object.keys(s).forEach(k => { t[k] = chSheetEntries(s[k]); });
   return t;
 }
 function chLeadMin(ch) {
@@ -5723,30 +5975,33 @@ function _chSortKey(e, shift) {
   if (shift === '야간' && v < 720) v += 1440;
   return v;
 }
-/** 하루치 내 근무 항목 (근무 시작일 0시 기준 분) */
-function chMyEntries(shift, post, isHol, tables) {
-  if (!post || (shift !== '주간' && shift !== '야간')) return [];
-  const table = (tables || chDefaultTables())[chTableKey(post.loc, isHol ? '휴일' : '평일', shift)] || [];
+/** 하루치 내 근무 항목 (근무 시작일 0시 기준 분)
+ *  day: '평일'|'토요일'|'휴일' (true/false는 휴일/평일로 해석) */
+function chMyEntries(shift, post, day, tables, tableOverride) {
+  if (!post || !post.num || (shift !== '주간' && shift !== '야간')) return [];
+  const table = tableOverride || (tables || chDefaultTables())[chTableKey(post.loc, _chDayArg(day), shift)] || [];
   return table.filter(e => e.s && e.w.includes(post.num)).map(e => {
     const s = _chSortKey(e, shift);
     let en = e.e ? _chToMin(e.e) + (s >= 1440 ? 1440 : 0) : null;
     if (en !== null && en < s) en += 1440;
-    return { ...e, sMin: s, eMin: en };
+    return { ...e, task: e.task || '', sMin: s, eMin: en };
   }).sort((a, b) => a.sMin - b.sMin);
 }
 
-function chShiftAlarms(ds, shift, post, isHol, opts = {}) {
+/** 근무일 하루의 알람 — 근무지 이동 전 알림, 야간 할일 포함("동문 — 폐쇄") */
+function chShiftAlarms(ds, shift, post, day, opts = {}) {
   const lead = opts.lead ?? CH_ALARM_LEAD_MIN;
-  const mine = chMyEntries(shift, post, isHol, opts.tables);
+  const off  = new Set(opts.offPlaces || []);
+  const mine = chMyEntries(shift, post, day, opts.tables, opts.table);
   const groups = new Map();
   mine.forEach(e => {
-    if (e.rest) return;
-    // 같은 근무지가 바로 이어지면 알람 생략
-    const cont = mine.some(p => p !== e && p.eMin === e.sMin && p.p === e.p);
+    if (e.rest || off.has(e.p)) return;   // 휴식 행·알람 끈 근무지 제외
+    // 같은 근무지·할일이 바로 이어지면 알람 생략
+    const cont = mine.some(p => p !== e && p.eMin === e.sMin && p.p === e.p && (p.task || '') === (e.task || ''));
     if (cont) return;
     const at = e.sMin - lead;
     if (!groups.has(at)) groups.set(at, { start: e.sMin, places: [] });
-    groups.get(at).places.push(e.p);
+    groups.get(at).places.push(chEntryLabel(e));
   });
   const [y, m, d] = ds.split('-').map(Number);
   return [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([at, g]) => ({
@@ -5758,10 +6013,83 @@ function chShiftAlarms(ds, shift, post, isHol, opts = {}) {
   }));
 }
 
-/** 기간 내 근무일 알람 (저장된 설정 기준, 대체근무·종일휴가 제외) */
+/* ── 그날 근무 변경 (결원·데이터센터 등) — localStorage 'duty_day_YYYY-MM-DD'
+ *   { loc?: 근무지, num?: 번호, rows?: 그날만 쓰는 근무표 } */
+function dutyDayKey(ds) { return `duty_day_${ds}`; }
+function loadDutyDay(ds) {
+  try { return JSON.parse(localStorage.getItem(dutyDayKey(ds)) || 'null') || {}; } catch { return {}; }
+}
+function saveDutyDay(ds, data) {
+  try {
+    const clean = {};
+    if (data?.loc) clean.loc = data.loc;
+    if (data?.num) clean.num = data.num;
+    if (Array.isArray(data?.rows)) clean.rows = data.rows;
+    if (Object.keys(clean).length) localStorage.setItem(dutyDayKey(ds), JSON.stringify(clean));
+    else localStorage.removeItem(dutyDayKey(ds));
+  } catch (e) { console.warn('근무 변경 저장 실패:', e); }
+}
+
+/**
+ * 하루 근무 해석 — 달력(근무유형·대체·휴가) + 근무지 순환 + 의회지원 + 그날 변경을 합쳐 판단
+ * @returns {{ds, type, shiftT, post, isHol, table, mine, ov, council, leaveFull, reason}}
+ *   shiftT: 근무표 구분(주간/야간, 윤번은 주간). post 없으면 근무 없음(reason에 사유)
+ */
+function chDayDuty(ds, wp, cell, tables) {
+  const ch = wp?.cityhall || {};
+  const dayType = chDayType(ds);
+  const out = { ds, type: null, shiftT: null, post: null, dayType, isHol: dayType !== '평일', table: [], mine: [], ov: {},
+    council: false, leaveFull: false, reason: '', sheetKey: null };
+  if (!wp || wp.workType === 'dayteam') { out.reason = '주간반'; return out; }
+  if (!cell) {
+    const [y, m] = ds.split('-').map(Number);
+    cell = buildMonthlyCells(y, m).find(c => c.dateStr === ds);
+  }
+  if (!cell) return out;
+  out.type = cell.isSubstitute ? (cell.substituteType || '주간대체') : cell.finalType;
+  out.ov = loadDutyDay(ds);
+  if (cell.isSubstitute) out.shiftT = cell.substituteType === '야간대체' ? '야간' : '주간';
+  else if (cell.finalType === '주간' || cell.finalType === '야간') out.shiftT = cell.finalType;
+  else if (cell.finalType === '윤번') out.shiftT = '주간';
+  if (!out.shiftT) { out.reason = `${cell.finalType} — 근무 없음`; return out; }
+  out.leaveFull = !!(cell.leave && !cell.leave.half);
+
+  const base = chPostOn(ds, ch);
+  const isRound = !cell.isSubstitute && cell.finalType === '윤번';
+  const roundDC = ch.useRoundDC ?? !!ch.usePost;     // 윤번 = 데이터센터 근무 (시청)
+  out.council = isRound && cell.autoType === '윤번' && isCouncilDay(ds, wp);
+  let loc = out.ov.loc || null;
+  if (!loc) {
+    if (out.council) loc = '의회';
+    else if (isRound && roundDC) loc = '데이터센터';
+    else if (cell.finalType === '주간' || cell.finalType === '야간') loc = base?.loc || null;
+  }
+  if (!loc) {
+    out.reason = cell.isSubstitute ? '대체근무 — 그날 근무지 지정 필요'
+      : isRound ? '윤번 — 그날 근무지 지정 필요'
+      : '근무지·번호 순환 미설정';
+    return out;
+  }
+  const roundLoc = loc === '데이터센터' || loc === '의회';
+  const num = out.ov.num || (roundLoc ? (ch.roundNum || '1') : base?.num) || null;
+  out.post = { loc, num };
+  if (loc === '데이터센터') out.shiftT = '주간';      // 데이터센터는 08:00~17:00
+  out.sheetKey = loc === '의회' ? null : chTableKey(loc, dayType, out.shiftT);
+  const t = tables || chGetTables(ch);
+  out.table = Array.isArray(out.ov.rows)
+    ? out.ov.rows.map(_chNormRow)
+    : (out.sheetKey ? (t[out.sheetKey] || []) : []);
+  out.mine = chMyEntries(out.shiftT, out.post, dayType, null, out.table);
+  if (loc === '의회' && !Array.isArray(out.ov.rows)) out.reason = '의회지원 — 현재 근무표·알람 없음';
+  return out;
+}
+
+/** 기간 내 근무일 알람 (저장된 설정 기준, 종일휴가 제외, 그날 변경 반영) */
 function chAlarmsForRange(wp, fromDs, toDs) {
   const ch = wp?.cityhall;
-  if (!ch?.useAlarm || !ch?.usePost || wp.workType === 'dayteam') return [];
+  if (!ch?.useAlarm || wp.workType === 'dayteam') return [];
+  const tables = chGetTables(ch);
+  const opts = { lead: chLeadMin(ch), offPlaces: ch.alarmOff || [] };
   const monthCache = {};
   const out = [];
   for (let ds = fromDs; ds <= toDs; ds = chAddDays(ds, 1)) {
@@ -5769,10 +6097,9 @@ function chAlarmsForRange(wp, fromDs, toDs) {
     const key = `${y}-${m}`;
     if (!monthCache[key]) monthCache[key] = buildMonthlyCells(y, m);
     const cell = monthCache[key].find(c => c.dateStr === ds);
-    if (!cell || cell.isSubstitute) continue;
-    if (cell.leave && !cell.leave.half) continue;
-    out.push(...chShiftAlarms(ds, cell.finalType, chPostOn(ds, ch), chIsHoliday(ds),
-                              { tables: chGetTables(ch), lead: chLeadMin(ch) }));
+    const duty = chDayDuty(ds, wp, cell, tables);
+    if (!duty.post || duty.leaveFull) continue;
+    out.push(...chShiftAlarms(ds, duty.shiftT, duty.post, duty.isHol, { ...opts, table: duty.table }));
   }
   return out;
 }
@@ -5848,159 +6175,738 @@ function onCityhallToggle() {
   show('chAlarmDetail',   document.getElementById('chUseAlarm')?.checked);
 }
 
-/** 설정 화면 알람 미리보기 (저장된 설정 기준, 지금부터 36시간) */
+/** 근무 설정 알람 미리보기 (저장된 설정 기준, 지금부터 36시간) */
 function renderCityhallPreview() {
   const el = document.getElementById('chAlarmPreview');
   if (!el) return;
   const wp = loadConfig()?.workplace || {};
   const ch = wp.cityhall || {};
   if (!ch.useAlarm) { el.innerHTML = ''; return; }
-  if (!ch.usePost || !ch.postAnchor) { el.innerHTML = '근무지·근무번호 표기를 켜고 기준일을 입력·저장해야 알람이 만들어집니다.'; return; }
   const today = localDateStr();
   const now = Date.now();
   const list = chAlarmsForRange(wp, chAddDays(today, -1), chAddDays(today, 1))
     .filter(a => a.atMs >= now - 10 * 60000 && a.atMs <= now + 36 * 3600000);
-  const post = chPostOn(today, ch);
-  const head = `<b>이번 주: ${post.loc} ${post.num === '조장' ? '조장' : post.num + '번'}</b>`;
-  if (!list.length) { el.innerHTML = `${head}<br>앞으로 36시간 안에 예정된 알람이 없습니다.`; return; }
+  const d = chDayDuty(today, wp);
+  const head = d.post ? `<b>오늘: ${d.type} · ${chPostLabel(d.post)}</b>` : `<b>오늘: ${d.reason || '근무 없음'}</b>`;
+  if (!list.length) { el.innerHTML = `${head}<br>앞으로 36시간 안에 예정된 알람이 없습니다. (저장 후 반영)`; return; }
   el.innerHTML = head + '<br>' + list.map(a => {
     const t = new Date(a.atMs);
     return `• ${t.getMonth() + 1}/${t.getDate()} ${_chFmt(t.getHours() * 60 + t.getMinutes())} 알림 → ${a.label}`;
   }).join('<br>');
 }
-
-/* ── 근무표 편집기 (설정 > 근무표 탭) ──
- * 편집본은 chTablesDraft에 두고, 상단 [저장] 시 collectConfig가 workplace.cityhall.tables로 저장 */
-let chTablesDraft = null;
-let chEditSel = { day: '평일', loc: '현관', shift: '주간' };
-
-function chDraftInit(ch) { chTablesDraft = chGetTables(ch); }
-function _chCurTable() {
-  if (!chTablesDraft) chDraftInit(loadConfig()?.workplace?.cityhall);
-  const k = chTableKey(chEditSel.loc, chEditSel.day, chEditSel.shift);
-  if (!chTablesDraft[k]) chTablesDraft[k] = [];
-  return chTablesDraft[k];
+function chPostLabel(post) {
+  if (!post) return '';
+  return `${post.loc}${post.num ? ' ' + (post.num === '조장' ? '조장' : post.num + '번') : ''}`;
 }
-/** 저장용: 기본값과 같은 표는 빼고(=기본값 따라감), 시작 시각 없는 행은 버림 */
-function chTablesToSave() {
-  if (!chTablesDraft) return loadConfig()?.workplace?.cityhall?.tables ?? null;
-  const def = chDefaultTables();
-  const out = {};
-  // 표 순서(정렬 여부)와 무관하게 내용으로 비교 — 시간순 + 내용 문자열로 정렬해 비교·저장
-  const canon = (rows, k) => {
-    const shift = k.split('|')[2];
-    return rows.map(_chNormRow).filter(r => r.s).sort((a, b) =>
+
+/* ── 근무표 편집기 (근무 화면 > ⚙ 근무 설정 > ③ 근무표) — 표 형식 ──
+ * 편집본은 chSheetsDraft(메모리), [저장] 시 workplace.cityhall.sheets 로 저장(기본값과 같은 표는 저장 안 함) */
+let chSheetsDraft = null;
+let chEditSel = { loc: '현관', day: '평일', shift: '주간' };
+let chAlarmOffDraft = new Set();
+let _chPick = null;
+let _chColsOpen = false;
+
+function chDraftInit(ch) {
+  chSheetsDraft = chGetSheets(ch);
+  chAlarmOffDraft = new Set(ch?.alarmOff || []);
+}
+function _chCurKey() { return chTableKey(chEditSel.loc, chEditSel.day, chEditSel.shift); }
+function _chCurShift() { return chEditSel.loc === '데이터센터' ? '주간' : chEditSel.shift; }
+function _chCurSheet() {
+  if (!chSheetsDraft) chDraftInit(loadConfig()?.workplace?.cityhall);
+  const k = _chCurKey();
+  if (!chSheetsDraft[k]) chSheetsDraft[k] = _chNormSheet({ type: _chCurShift() === '야간' ? 'list' : 'grid' });
+  return chSheetsDraft[k];
+}
+/** 비교·저장용 정규형 (목록형은 시간순 + 내용으로 정렬, 시작 없는 행 제외) */
+function _chCanonSheet(sh, key) {
+  const n = _chNormSheet(JSON.parse(JSON.stringify(sh)));
+  if (n.type === 'list') {
+    const shift = (key || '').split('|')[2] || '주간';
+    n.rows = n.rows.filter(r => r.s).sort((a, b) =>
       (_chSortKey(a, shift) - _chSortKey(b, shift)) || JSON.stringify(a).localeCompare(JSON.stringify(b)));
-  };
-  Object.keys(chTablesDraft).forEach(k => {
-    const rows = canon(chTablesDraft[k], k);
-    if (JSON.stringify(rows) !== JSON.stringify(canon(def[k] || [], k))) out[k] = rows;
+  }
+  return n;
+}
+function chSheetsToSave() {
+  if (!chSheetsDraft) return loadConfig()?.workplace?.cityhall?.sheets ?? null;
+  const def = chDefaultSheets();
+  const out = {};
+  Object.keys(chSheetsDraft).forEach(k => {
+    const a = _chCanonSheet(chSheetsDraft[k], k);
+    const b = def[k] ? _chCanonSheet(def[k], k) : null;
+    if (!b || JSON.stringify(a) !== JSON.stringify(b)) out[k] = a;
   });
   return Object.keys(out).length ? out : null;
 }
-/** 편집 화면 기준 이번 주 근무지·번호 (근무지 탭의 입력값) */
-function chFormPost() {
+/** 설정 입력칸 기준 근무지·번호 순환 설정 (저장 전 미리보기용) */
+function chFormCh() {
   const v = id => document.getElementById(id);
-  return chPostOn(localDateStr(), {
+  return {
     usePost:    v('chUsePost')?.checked,
     postAnchor: v('chPostAnchor')?.value,
     postLoc:    v('chPostLoc')?.value,
     postNum:    v('chPostNum')?.value,
-  });
+    numOrder:   v('chNumOrder')?.value,
+    numEvery:   v('chNumEvery')?.value,
+  };
 }
-function chSelect(key, val) { chEditSel[key] = val; chSortCurrent(true); }
+function chFormPost() { return chPostOn(localDateStr(), chFormCh()); }
+/** 그날 근무표 편집(결원)에서 행 추가 시 기본 시간 단위(분) */
+function chSlotUnit(ch) {
+  const n = parseInt(ch?.slotUnit, 10);
+  return Number.isFinite(n) && n > 0 ? n : 30;
+}
+/** 근무지·번호 순환 미리보기 (앞으로 6주) */
+function renderPostPreview() {
+  const el = document.getElementById('chPostPreview');
+  if (!el) return;
+  const ch = chFormCh();
+  if (!ch.usePost || !ch.postAnchor) { el.innerHTML = ''; return; }
+  const today = localDateStr();
+  const [y, m, d] = today.split('-').map(Number);
+  const dow = new Date(y, m - 1, d).getDay();
+  const mon = chAddDays(today, -((dow + 6) % 7));
+  const lines = [];
+  for (let i = 0; i < 6; i++) {
+    const wk = chAddDays(mon, i * 7);
+    const p = chPostOn(wk, ch);
+    const [, mm, dd] = wk.split('-').map(Number);
+    lines.push(`<span class="${i === 0 ? 'now' : ''}">${mm}/${dd}주 <b>${chPostLabel(p)}</b></span>`);
+  }
+  el.innerHTML = '앞으로의 순환: ' + lines.join(' · ');
+}
+function chSelect(key, val) { chEditSel[key] = val; renderDutyEditor(); }
+
+const _chEsc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const _chUnitLabel = u => (u % 60 ? (u > 60 ? `${Math.floor(u / 60)}시간 ${u % 60}분` : `${u}분`) : `${u / 60}시간`);
+
+/* ── 표 그리기 (편집·보기 공용) ── */
+function chGridTableHtml(sh, myNum, editable) {
+  const slots = chSlots(sh);
+  const head = `<tr><th class="t">시간</th>${sh.cols.map(c => `<th class="${c.rest ? 'rest' : ''}">${_chEsc(c.name)}</th>`).join('')}</tr>`;
+  const body = slots.map((sl, i) => `<tr><td class="t">${sl.s}<small>~${sl.e}</small></td>${sh.cols.map((c, j) => {
+    const w = sh.cells?.[i]?.[j] || [];
+    const mine = myNum && w.includes(myNum);
+    return `<td class="c${c.rest ? ' rest' : ''}${mine ? ' mine' : ''}"${editable ? ` onclick="chPickCell(${i},${j})"` : ''}>${w.length ? _chEsc(w.join(',')) : '<span class="ph">·</span>'}</td>`;
+  }).join('')}</tr>`).join('');
+  return `<div class="sh-wrap"><table class="sh-table">${head}${body}</table></div>`;
+}
+function chListTableHtml(rows, myNum, editable, onlyMine) {
+  const body = rows.map((r, i) => {
+    const mine = myNum && r.w.includes(myNum);
+    if (onlyMine && !mine) return '';
+    return `<tr class="${mine ? 'mine' : ''}${r.rest ? ' rest' : ''}"${editable ? ` onclick="chPickRow(${i})"` : ''}>
+      <td class="t">${_chEsc(r.s) || '<span class="ph">시각</span>'}${r.e ? `<small>~${_chEsc(r.e)}</small>` : ''}</td>
+      <td class="l">${_chEsc(r.p) || '<span class="ph">근무지</span>'}${r.task ? `<div class="task">${_chEsc(r.task)}</div>` : ''}</td>
+      <td class="w">${_chEsc(r.w.join(','))}</td></tr>`;
+  }).join('');
+  return `<div class="sh-wrap"><table class="sh-table list"><tr><th class="t">시간</th><th>근무지 · 할일</th><th class="w">근무자</th></tr>${body}</table></div>`;
+}
 
 function renderDutyEditor() {
-  const box = document.getElementById('chDutyRows');
+  const box = document.getElementById('chSheetBox');
   if (!box) return;
-  const seg = (id, key, vals, labels) => {
+  const isDC = chEditSel.loc === '데이터센터';
+  const seg = (id, key, vals, labels, hide) => {
     const el = document.getElementById(id);
-    if (el) el.innerHTML = vals.map((v, i) =>
+    if (!el) return;
+    el.style.display = hide ? 'none' : '';
+    el.innerHTML = vals.map((v, i) =>
       `<button type="button" class="duty-seg${chEditSel[key] === v ? ' active' : ''}" onclick="chSelect('${key}','${v}')">${labels[i]}</button>`).join('');
   };
-  seg('chSegDay',   'day',   CH_DAYS,   ['평일', '휴일(토·일·공휴일)']);
-  seg('chSegLoc',   'loc',   CH_LOCS,   ['현관(정문)', '후문']);
-  seg('chSegShift', 'shift', CH_SHIFTS, ['주간', '야간']);
+  seg('chSegLoc',   'loc',   CH_SHEET_LOCS, ['정문(현관)', '후문', '윤번(데이터센터)']);
+  seg('chSegDay',   'day',   CH_DAYS,   ['평일', '토요일', '일·공휴일'], isDC);
+  seg('chSegShift', 'shift', CH_SHIFTS, ['주간', '야간'], isDC);
 
-  const rows = _chCurTable();
-  const post = chFormPost();
-  const myNum = post?.num || null;
-  const onlyMine = !!document.getElementById('chOnlyMine')?.checked && !!myNum;
-  const info = document.getElementById('chDutyInfo');
-  if (info) {
-    const me = post ? `이번 주 내 근무: <b>${post.loc} ${post.num === '조장' ? '조장' : post.num + '번'}</b> (내 번호 행 강조)` : '근무지 탭에서 근무지·번호 표기를 켜면 내 번호 행이 강조됩니다';
-    info.innerHTML = `${chEditSel.day} · ${chEditSel.loc} · ${chEditSel.shift} — ${rows.length}행<br>${me}`;
+  const sh = _chCurSheet();
+  const myNum = isDC ? (document.getElementById('chRoundNum')?.value || '1') : (chFormPost()?.num || null);
+  const title = isDC ? '윤번 · 데이터센터 (08:00~17:00)' : `${chEditSel.loc === '현관' ? '정문(현관)' : '후문'} · ${chEditSel.day === '휴일' ? '일요일·공휴일' : chEditSel.day} · ${chEditSel.shift}`;
+  const me = myNum ? `내 번호 <b>${myNum === '조장' ? '조장' : myNum + '번'}</b> 칸 강조` : '근무지·번호 순환을 켜면 내 칸이 강조됩니다';
+  const typeSel = `<select class="duty-sel sm" onchange="chSheetType(this.value)">
+      <option value="grid"${sh.type === 'grid' ? ' selected' : ''}>시간표형</option>
+      <option value="list"${sh.type === 'list' ? ' selected' : ''}>목록형(할일)</option></select>`;
+  const unitOpts = [30, 60, 90, 120, 180].map(u => `<option value="${u}"${sh.unit === u ? ' selected' : ''}>${_chUnitLabel(u)}</option>`).join('');
+  const workersIn = `<label class="sh-f wide">근무자 (순번 순서)<input class="duty-in" type="text" value="${_chEsc(sh.workers.join(','))}" placeholder="1,2,3,조장" onchange="chSheetSet('workers', this.value)"></label>`;
+  let html = `<div class="duty-info"><b>${title}</b> ${typeSel}<br>${me}</div>`;
+  if (sh.type === 'grid') {
+    html += `<div class="sh-ctrl">
+        <label class="sh-f">시작<input class="duty-in t24" type="text" inputmode="numeric" maxlength="6" value="${sh.start}" data-prev="${sh.start}" onchange="chSheetSet('start', time24Commit(this))"></label>
+        <label class="sh-f">종료<input class="duty-in t24" type="text" inputmode="numeric" maxlength="6" value="${sh.end}" data-prev="${sh.end}" onchange="chSheetSet('end', time24Commit(this))"></label>
+        <label class="sh-f">단위<select class="duty-sel" onchange="chSheetSet('unit', this.value)">${unitOpts}</select></label>
+      </div>
+      <div class="sh-ctrl">${workersIn}</div>
+      ${chGridTableHtml(sh, myNum, true)}
+      <div class="duty-actions">
+        <button class="ch-btn" type="button" onclick="chSheetAuto()">순번 자동 배치</button>
+        <select class="duty-sel" onchange="chSheetSet('dir', this.value)">
+          <option value="fwd"${sh.dir === 'fwd' ? ' selected' : ''}>← 왼쪽 근무지로 이동</option>
+          <option value="rev"${sh.dir === 'rev' ? ' selected' : ''}>→ 오른쪽 근무지로 이동</option>
+        </select>
+      </div>
+      <details class="sh-cols"${_chColsOpen ? ' open' : ''} ontoggle="_chColsOpen = this.open">
+        <summary>근무지(열) 편집 · ${sh.cols.length}개</summary>
+        ${sh.cols.map((c, j) => `<div class="duty-line">
+          <input class="duty-in" type="text" value="${_chEsc(c.name)}" onchange="chColSet(${j},'name',this.value)">
+          <label class="duty-rest"><input type="checkbox" ${c.rest ? 'checked' : ''} onchange="chColSet(${j},'rest',this.checked)">대기·휴식</label>
+          <button type="button" class="duty-del" onclick="chColDel(${j})" aria-label="열 삭제">✕</button></div>`).join('')}
+        <button class="ch-btn" type="button" style="width:100%;margin-top:6px;" onclick="chColAdd()">＋ 근무지 추가</button>
+      </details>
+      <div class="field-hint">칸을 누르면 근무자를 고릅니다. 시작·종료·단위를 바꾸면 시간이 다시 계산되고, 배치는 순서대로 이어집니다. 순번 자동 배치는 근무자 순서대로 칸을 새로 채웁니다.</div>`;
+  } else {
+    html += `<div class="sh-ctrl">
+        <label class="sh-f">기본 단위<select class="duty-sel" onchange="chSheetSet('unit', this.value)">${unitOpts}</select></label>
+        ${workersIn}
+      </div>
+      ${sh.rows.length ? chListTableHtml(sh.rows, myNum, true, false) : '<div class="duty-empty">등록된 근무가 없습니다 (알람 없음) — ＋ 행 추가로 입력</div>'}
+      <div class="duty-actions">
+        <button class="ch-btn" type="button" onclick="chListAdd()">＋ 행 추가</button>
+        <button class="ch-btn" type="button" onclick="chListSort()">시간순 정렬</button>
+      </div>
+      <div class="field-hint">행을 누르면 시간·근무지·<b>할일</b>·근무자를 고칩니다. 할일은 야간 알람에 함께 표시됩니다(예: 동문 — 폐쇄). 종료를 비우면 그 시각의 업무(순찰 등)로 봅니다. 12:00 이전 시각은 다음날 새벽입니다.</div>`;
   }
-  const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  const html = rows.map((r, i) => {
+  html += `<div class="field" style="margin-top:10px;"><label class="field-label">메모 (근무표 아래 ※ 안내)</label>
+      <textarea class="field-input" rows="2" onchange="chSheetSet('memo', this.value)">${_chEsc(sh.memo)}</textarea></div>`;
+  box.innerHTML = html;
+  renderAlarmPlaces();
+}
+
+/* ── 표 편집 동작 ── */
+function chSheetSet(field, v) {
+  const sh = _chCurSheet();
+  if (field === 'start' || field === 'end') { if (v) sh[field] = v; }
+  else if (field === 'unit') sh.unit = Math.max(10, parseInt(v, 10) || 30);
+  else if (field === 'workers') { const w = _chSplitW(v); if (w.length) sh.workers = w; }
+  else if (field === 'dir') sh.dir = v === 'rev' ? 'rev' : 'fwd';
+  else if (field === 'memo') sh.memo = String(v || '').trim();
+  chFitCells(sh);
+  renderDutyEditor();
+}
+function chSheetType(t) {
+  const k = _chCurKey(), sh = _chCurSheet();
+  if (t === sh.type) return;
+  if (t === 'list') {
+    chSheetsDraft[k] = _chNormSheet({ type: 'list', unit: sh.unit, workers: sh.workers, memo: sh.memo, rows: chSheetEntries(sh) });
+  } else {
+    if (sh.rows.length && !confirm('시간표형으로 바꾸면 목록의 행은 지워집니다. 바꿀까요?')) { renderDutyEditor(); return; }
+    chSheetsDraft[k] = _chNormSheet({ type: 'grid', start: '08:00', end: '17:00', unit: 60, workers: sh.workers, memo: sh.memo, cols: [{ name: '근무지' }] });
+  }
+  renderDutyEditor();
+}
+function chSheetAuto() {
+  if (!confirm('근무자 순번대로 칸을 새로 채울까요? (지금 칸 내용은 바뀝니다)')) return;
+  chAutoFill(_chCurSheet());
+  renderDutyEditor();
+  showToast('순번대로 배치했습니다 (저장 시 반영)');
+}
+function chColSet(j, field, v) {
+  const c = _chCurSheet().cols[j];
+  if (!c) return;
+  if (field === 'rest') c.rest = !!v; else c.name = String(v || '').trim() || c.name;
+  renderDutyEditor();
+}
+function chColAdd() {
+  const sh = _chCurSheet();
+  sh.cols.push({ name: '근무지', rest: false });
+  sh.cells.forEach(r => r.push([]));
+  _chColsOpen = true;
+  renderDutyEditor();
+}
+function chColDel(j) {
+  const sh = _chCurSheet();
+  if (sh.cols.length <= 1) { showToast('근무지는 1개 이상 있어야 합니다'); return; }
+  if (!confirm(`"${sh.cols[j].name}" 열을 삭제할까요?`)) return;
+  sh.cols.splice(j, 1);
+  sh.cells.forEach(r => r.splice(j, 1));
+  renderDutyEditor();
+}
+function chListAdd() {
+  const sh = _chCurSheet();
+  const last = sh.rows[sh.rows.length - 1];
+  const s = last?.e || last?.s || '';
+  sh.rows.push({ s, e: s ? _chFmt(_chToMin(s) + sh.unit) : '', p: '', task: '', w: [], rest: false });
+  renderDutyEditor();
+  chPickRow(sh.rows.length - 1);
+}
+function chListSort() {
+  const sh = _chCurSheet(), shift = _chCurShift();
+  sh.rows.sort((a, b) => _chSortKey(a, shift) - _chSortKey(b, shift));
+  renderDutyEditor();
+  showToast('시간순으로 정렬했습니다');
+}
+function chResetCurrent() {
+  const k = _chCurKey();
+  if (!confirm('이 근무표를 기본값으로 되돌릴까요?')) return;
+  chSheetsDraft[k] = chDefaultSheets()[k] || _chNormSheet({ type: _chCurShift() === '야간' ? 'list' : 'grid' });
+  renderDutyEditor();
+  showToast('기본값으로 되돌렸습니다 (저장 시 반영)');
+}
+
+/* ── 칸·행 선택 창 ── */
+function _chPickOpen(html) {
+  let ov = document.getElementById('chPick');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'chPick';
+    ov.className = 'ch-pick-ov';
+    ov.addEventListener('click', e => { if (e.target === ov) chPickClose(); });
+    document.body.appendChild(ov);
+  }
+  ov.innerHTML = `<div class="ch-pick">${html}</div>`;
+  ov.style.display = 'flex';
+}
+function chPickClose() {
+  const ov = document.getElementById('chPick');
+  if (ov) ov.style.display = 'none';
+  _chPick = null;
+}
+function _chChips(workers, sel) {
+  return workers.map(w => `<button type="button" class="duty-chip${sel.has(w) ? ' on' : ''}" onclick="chPickToggle(this, ${_chEsc(JSON.stringify(w))})">${_chEsc(w)}</button>`).join('');
+}
+function chPickToggle(el, w) {
+  if (!_chPick) return;
+  if (_chPick.sel.has(w)) _chPick.sel.delete(w); else _chPick.sel.add(w);
+  el.classList.toggle('on', _chPick.sel.has(w));
+}
+function _chOrdered(sh, sel) { return sh.workers.filter(w => sel.has(w)).concat([...sel].filter(w => !sh.workers.includes(w))); }
+function chPickCell(i, j) {
+  const sh = _chCurSheet();
+  const sl = chSlots(sh)[i];
+  const cur = sh.cells?.[i]?.[j] || [];
+  _chPick = { mode: 'cell', i, j, sel: new Set(cur) };
+  _chPickOpen(`<div class="ch-pick-title">${sl.s}~${sl.e} · ${_chEsc(sh.cols[j].name)}</div>
+    <div class="duty-chips">${_chChips([...new Set([...sh.workers, ...cur])], _chPick.sel)}</div>
+    <div class="duty-actions" style="margin-top:12px;">
+      <button class="ch-btn" type="button" onclick="chPickClear()">비우기</button>
+      <button class="ch-btn primary" type="button" onclick="chPickOk()">확인</button></div>`);
+}
+function chPickRow(i) {
+  const sh = _chCurSheet();
+  const r = sh.rows[i];
+  if (!r) return;
+  _chPick = { mode: 'row', i, sel: new Set(r.w) };
+  _chPickOpen(`<div class="ch-pick-title">근무 항목 ${i + 1}</div>
+    <div class="sh-ctrl">
+      <label class="sh-f">시작<input id="chPkS" class="duty-in t24" type="text" inputmode="numeric" maxlength="6" value="${_chEsc(r.s)}" data-prev="${_chEsc(r.s)}" onchange="time24Commit(this)"></label>
+      <label class="sh-f">종료<input id="chPkE" class="duty-in t24" type="text" inputmode="numeric" maxlength="6" value="${_chEsc(r.e)}" data-prev="${_chEsc(r.e)}" placeholder="(시각만)" onchange="time24Commit(this)"></label>
+    </div>
+    <div class="sh-ctrl">
+      <label class="sh-f wide">근무지<input id="chPkP" class="duty-in" type="text" value="${_chEsc(r.p)}" placeholder="예: 동문"></label>
+    </div>
+    <div class="sh-ctrl">
+      <label class="sh-f wide">할일 (야간 알람에 표시)<input id="chPkT" class="duty-in" type="text" value="${_chEsc(r.task)}" placeholder="예: 폐쇄, 순찰, 개방"></label>
+    </div>
+    <div class="field-label" style="margin-top:6px;">근무자</div>
+    <div class="duty-chips">${_chChips([...new Set([...sh.workers, ...r.w])], _chPick.sel)}</div>
+    <label class="duty-mine-tog" style="margin-top:8px;"><input id="chPkR" type="checkbox" ${r.rest ? 'checked' : ''}> 대기·휴식 (알람 없음)</label>
+    <div class="duty-actions" style="margin-top:8px;">
+      <button class="ch-btn danger" type="button" onclick="chPickDel()">행 삭제</button>
+      <button class="ch-btn primary" type="button" onclick="chPickOk()">확인</button></div>`);
+}
+function chPickClear() { if (_chPick) { _chPick.sel.clear(); chPickOk(); } }
+function chPickOk() {
+  const pk = _chPick;
+  if (!pk) return;
+  const sh = _chCurSheet();
+  if (pk.mode === 'cell') {
+    chFitCells(sh);
+    sh.cells[pk.i][pk.j] = _chOrdered(sh, pk.sel);
+  } else {
+    const r = sh.rows[pk.i];
+    const g = id => document.getElementById(id);
+    const s = normTime24(g('chPkS')?.value), e = normTime24(g('chPkE')?.value);
+    if (s === null || e === null || !s) { showToast('시작 시각을 24시간제로 입력하세요 (예: 18:50)'); return; }
+    Object.assign(r, { s, e, p: String(g('chPkP')?.value || '').trim(), task: String(g('chPkT')?.value || '').trim(),
+      rest: !!g('chPkR')?.checked, w: _chOrdered(sh, pk.sel) });
+  }
+  chPickClose();
+  renderDutyEditor();
+}
+function chPickDel() {
+  const pk = _chPick;
+  if (!pk || pk.mode !== 'row') return;
+  _chCurSheet().rows.splice(pk.i, 1);
+  chPickClose();
+  renderDutyEditor();
+}
+
+/* ── 그날 근무표 편집(결원) — 카드형 행 편집 ── */
+function chRowsHtml(rows, myNum, onlyMine, mode) {
+  const ed = 'dayEditCell', del = 'dayDelRow';
+  return rows.map((r, i) => {
     const mine = myNum && r.w.includes(myNum);
     if (onlyMine && !mine) return '';
     return `<div class="duty-row${mine ? ' mine' : ''}${r.rest ? ' rest' : ''}">
       <div class="duty-line">
-        <input class="duty-in t24" type="text" inputmode="numeric" maxlength="6" placeholder="시작" value="${esc(r.s)}" data-prev="${esc(r.s)}" onchange="chEditCell(${i},'s',time24Commit(this))" aria-label="시작 (24시간제)">
+        <input class="duty-in t24" type="text" inputmode="numeric" maxlength="6" placeholder="시작" value="${_chEsc(r.s)}" data-prev="${_chEsc(r.s)}" onchange="${ed}(${i},'s',time24Commit(this))" aria-label="시작 (24시간제)">
         <span class="duty-tilde">~</span>
-        <input class="duty-in t24" type="text" inputmode="numeric" maxlength="6" placeholder="종료" value="${esc(r.e)}" data-prev="${esc(r.e)}" onchange="chEditCell(${i},'e',time24Commit(this))" aria-label="종료 (24시간제)">
-        <button type="button" class="duty-del" onclick="chDelRow(${i})" aria-label="행 삭제">✕</button>
+        <input class="duty-in t24" type="text" inputmode="numeric" maxlength="6" placeholder="종료" value="${_chEsc(r.e)}" data-prev="${_chEsc(r.e)}" onchange="${ed}(${i},'e',time24Commit(this))" aria-label="종료 (24시간제)">
+        <button type="button" class="duty-del" onclick="${del}(${i})" aria-label="행 삭제">✕</button>
       </div>
       <div class="duty-line">
-        <input class="duty-in" type="text" value="${esc(r.p)}" placeholder="근무지" onchange="chEditCell(${i},'p',this.value)">
-        <input class="duty-in w" type="text" value="${esc(r.w.join(','))}" placeholder="1,조장" onchange="chEditCell(${i},'w',this.value)">
-        <label class="duty-rest"><input type="checkbox" ${r.rest ? 'checked' : ''} onchange="chEditCell(${i},'rest',this.checked)">휴식</label>
+        <input class="duty-in" type="text" value="${_chEsc(r.p)}" placeholder="근무지" onchange="${ed}(${i},'p',this.value)">
+        <input class="duty-in" type="text" value="${_chEsc(r.task)}" placeholder="할일" onchange="${ed}(${i},'task',this.value)">
+      </div>
+      <div class="duty-line">
+        <input class="duty-in" type="text" value="${_chEsc(r.w.join(','))}" placeholder="근무자 1,조장" onchange="${ed}(${i},'w',this.value)">
+        <label class="duty-rest"><input type="checkbox" ${r.rest ? 'checked' : ''} onchange="${ed}(${i},'rest',this.checked)">휴식</label>
       </div>
     </div>`;
   }).join('');
-  box.innerHTML = html || `<div class="duty-empty">${rows.length ? '이번 주 내 번호가 들어간 행이 없습니다' : '등록된 근무가 없습니다 (알람 없음) — ＋ 행 추가로 입력'}</div>`;
 }
-function chEditCell(i, field, val) {
-  const r = _chCurTable()[i];
-  if (!r) return;
-  if (field === 'w') r.w = _chNormRow({ w: val }).w;
+function _chApplyEdit(r, field, val, unit) {
+  if (field === 'w') r.w = _chSplitW(val);
   else if (field === 'rest') r.rest = !!val;
   else r[field] = String(val || '').trim();
-  renderDutyEditor();
+  // 새로 추가한 행: 시작 시각을 넣으면 종료를 시간 단위만큼 자동 채움 (한 번만)
+  if (r._new && field === 's') {
+    if (r.s && !r.e && unit) r.e = _chFmt(_chToMin(r.s) + unit);
+    delete r._new;
+  }
 }
-function chAddRow() {
-  const rows = _chCurTable();
+function _chNewRow(rows, unit) {
   const last = rows[rows.length - 1];
-  rows.push({ s: last?.e || last?.s || '', e: '', p: '', w: [], rest: false });
-  renderDutyEditor();
+  const s = last?.e || last?.s || '';
+  return { s, e: s ? _chFmt(_chToMin(s) + unit) : '', p: last?.p || '', task: '', w: [], rest: false, _new: !s };
 }
-function chDelRow(i) { _chCurTable().splice(i, 1); renderDutyEditor(); }
-function chSortCurrent(silent) {
-  const rows = _chCurTable();
-  rows.sort((a, b) => _chSortKey(a, chEditSel.shift) - _chSortKey(b, chEditSel.shift));
-  renderDutyEditor();
-  if (!silent) showToast('시간순으로 정렬했습니다');
+
+/* ── 알람 받을 근무지 선택 ── */
+function chAllPlaces() {
+  if (!chSheetsDraft) chDraftInit(loadConfig()?.workplace?.cityhall);
+  const set = new Set();
+  Object.values(chSheetsDraft).forEach(sh => chSheetEntries(sh).forEach(r => { if (r.p && !r.rest) set.add(r.p); }));
+  return [...set];
 }
-function chResetCurrent() {
-  const k = chTableKey(chEditSel.loc, chEditSel.day, chEditSel.shift);
-  if (!confirm(`${chEditSel.day} · ${chEditSel.loc} · ${chEditSel.shift} 근무표를 기본값으로 되돌릴까요?`)) return;
-  chTablesDraft[k] = chDefaultTables()[k] || [];
-  renderDutyEditor();
-  showToast('기본값으로 되돌렸습니다 (저장 시 반영)');
+function renderAlarmPlaces() {
+  const el = document.getElementById('chAlarmPlaces');
+  if (!el) return;
+  const places = chAllPlaces();
+  el.innerHTML = places.length
+    ? places.map(pl => `<label class="duty-chip${chAlarmOffDraft.has(pl) ? '' : ' on'}"><input type="checkbox" ${chAlarmOffDraft.has(pl) ? '' : 'checked'} onchange="chToggleAlarmPlace(this, ${_chEsc(JSON.stringify(pl))})">${_chEsc(pl)}</label>`).join('')
+    : '<span class="duty-empty" style="padding:4px;">근무표에 근무지가 없습니다</span>';
+}
+function chToggleAlarmPlace(el, place) {
+  if (el.checked) chAlarmOffDraft.delete(place); else chAlarmOffDraft.add(place);
+  el.parentElement.classList.toggle('on', el.checked);
+}
+function chAlarmPlacesAll(on) {
+  if (on) chAlarmOffDraft.clear(); else chAllPlaces().forEach(p => chAlarmOffDraft.add(p));
+  renderAlarmPlaces();
 }
 
 /** 바텀시트용: 그날 내 근무 시간 목록 HTML */
 function chDayScheduleHtml(cell, wp) {
   const ch = wp?.cityhall;
-  if (!ch?.usePost || wp.workType === 'dayteam' || cell.isSubstitute) return '';
-  const ft = cell.finalType;
-  if (ft !== '주간' && ft !== '야간') return '';
-  const post = chPostOn(cell.dateStr, ch);
-  if (!post) return '';
-  const isHol = chIsHoliday(cell.dateStr);
-  // 같은 근무지가 바로 이어지는 행은 한 줄로 합쳐 표시 (예: 08:45~09:45 대기)
+  if (!ch || wp.workType === 'dayteam') return '';
+  const duty = chDayDuty(cell.dateStr, wp, cell);
+  if (!duty.post || !duty.post.num) return '';
+  const body = chMergedMine(duty.mine).map(e =>
+    `<div${e.rest ? ' class="r"' : ''}>${_chFmt(e.sMin)}${e.eMin !== null ? '~' + _chFmt(e.eMin) : ''} ${_chEsc(chEntryLabel(e))}</div>`).join('')
+    || '<div class="r">등록된 근무가 없습니다 (근무 화면 ⚙ 근무 설정에서 입력)</div>';
+  const kind = cell.finalType === '윤번' ? (duty.council ? '윤번 의회지원' : '윤번') : duty.shiftT;
+  const dayLbl = duty.dayType === '휴일' ? '일·공휴일' : duty.dayType;
+  const flag = duty.ov.rows ? ' · 그날 수정됨' : '';
+  return `<div class="bs-section">내 근무 시간 (${chPostLabel(duty.post)} · ${dayLbl} ${kind}${flag})</div><div class="bs-duty">${body}</div>`;
+}
+/** 같은 근무지가 바로 이어지는 행은 한 줄로 합침 */
+function chMergedMine(mine) {
   const list = [];
-  chMyEntries(ft, post, isHol, chGetTables(ch)).forEach(e => {
+  mine.forEach(e => {
     const prev = list[list.length - 1];
-    if (prev && prev.eMin !== null && prev.eMin === e.sMin && prev.p === e.p && prev.rest === e.rest) prev.eMin = e.eMin;
+    if (prev && prev.eMin !== null && prev.eMin === e.sMin && prev.p === e.p && (prev.task || '') === (e.task || '') && prev.rest === e.rest) prev.eMin = e.eMin;
     else list.push({ ...e });
   });
-  const who = `${post.loc} ${post.num === '조장' ? '조장' : post.num + '번'} · ${isHol ? '휴일' : '평일'} ${ft}`;
-  const body = list.length
-    ? list.map(e => `<div${e.rest ? ' class="r"' : ''}>${_chFmt(e.sMin)}${e.eMin !== null ? '~' + _chFmt(e.eMin) : ''} ${e.p}</div>`).join('')
-    : '<div class="r">등록된 근무가 없습니다 (설정 > 근무표에서 입력)</div>';
-  return `<div class="bs-section">내 근무 시간 (${who})</div><div class="bs-duty">${body}</div>`;
+  return list;
+}
+
+// ════════════════════════════════════════
+// 근무 화면 — 오늘 나의 근무 · 일 근무스케줄표 · 월 근무현황 · ⚙ 근무 설정
+// ════════════════════════════════════════
+let dutyView = 'day';          // 'day' | 'month'
+let dutyDate = null;           // 일 스케줄표 날짜
+let dutyYM   = null;           // 월 근무현황 [년, 월]
+let dutyEditing = false;       // 그날 근무표 편집 중
+const DOW_KR = ['일', '월', '화', '수', '목', '금', '토'];
+
+function _dutyWp() { return loadConfig()?.workplace || {}; }
+function _dutyDateLabel(ds) {
+  const [y, m, d] = ds.split('-').map(Number);
+  return `${m}월 ${d}일 (${DOW_KR[new Date(y, m - 1, d).getDay()]})`;
+}
+function _dutyTypeBadge(type) {
+  const sl = SHIFT_LABEL[type] || SHIFT_LABEL['비번'];
+  return `<span class="cal-badge ${sl.cls}">${sl.text}</span>`;
+}
+
+function renderDuty() {
+  if (!dutyDate) dutyDate = localDateStr();
+  if (!dutyYM) { const [y, m] = dutyDate.split('-').map(Number); dutyYM = [y, m]; }
+  const wp = _dutyWp();
+  const main = document.getElementById('dutyMain');
+  if (!main) return;
+  if (wp.workType === 'dayteam') {
+    main.innerHTML = '<div class="card"><div class="card-body duty-empty">주간반은 근무 스케줄 기능을 쓰지 않습니다.<br>(교대반 근무지에서 사용)</div></div>';
+    return;
+  }
+  document.querySelectorAll('#screen-duty .duty-view-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.view === dutyView));
+  renderDutyToday(wp);
+  const dv = document.getElementById('dutyDayView'), mv = document.getElementById('dutyMonthView');
+  if (dv) dv.style.display = dutyView === 'day' ? '' : 'none';
+  if (mv) mv.style.display = dutyView === 'month' ? '' : 'none';
+  if (dutyView === 'day') renderDutyDay(wp); else renderDutyMonth(wp);
+}
+function dutySetView(v) { dutyView = v; dutyEditing = false; renderDuty(); }
+
+/** 오늘 나의 근무 — 지금 근무 / 다음 근무 (어젯밤 야간이 이어지는 새벽 포함) */
+function dutyNowNext(wp, nowMs) {
+  const today = localDateStr(new Date(nowMs));
+  const items = [];
+  [chAddDays(today, -1), today].forEach(ds => {
+    const d = chDayDuty(ds, wp);
+    if (!d.post || d.leaveFull) return;
+    const [y, m, dd] = ds.split('-').map(Number);
+    const base = new Date(y, m - 1, dd).getTime();
+    chMergedMine(d.mine).forEach(e => items.push({
+      ...e, ds,
+      startMs: base + e.sMin * 60000,
+      endMs:   base + (e.eMin ?? e.sMin + 30) * 60000,
+    }));
+  });
+  items.sort((a, b) => a.startMs - b.startMs);
+  return {
+    now:  items.find(e => e.startMs <= nowMs && nowMs < e.endMs) || null,
+    next: items.find(e => e.startMs > nowMs) || null,
+  };
+}
+function renderDutyToday(wp) {
+  const el = document.getElementById('dutyToday');
+  if (!el) return;
+  const today = localDateStr();
+  const d = chDayDuty(today, wp);
+  const ch = wp.cityhall || {};
+  let main;
+  if (d.post) {
+    const kind = [d.type === '윤번' && d.council ? '의회지원' : '', d.type === '주간대체' || d.type === '야간대체' ? '대체근무' : '',
+                  d.dayType !== '평일' ? (d.dayType === '휴일' ? '일·공휴일' : '토요일') : '', d.leaveFull ? '종일 휴가' : ''].filter(Boolean).join(' · ');
+    main = `${_dutyTypeBadge(d.type === '주간대체' || d.type === '야간대체' ? d.shiftT : d.type)} <span class="dt-big">${chPostLabel(d.post)}</span>${kind ? `<span class="dt-kind">${kind}</span>` : ''}`;
+  } else {
+    main = `${d.type ? _dutyTypeBadge(d.type) : ''} <span class="dt-kind">${d.reason || '근무 없음'}</span>`;
+  }
+  const nn = dutyNowNext(wp, Date.now());
+  const fmtItem = (e, label) => {
+    const mins = Math.round((e.startMs - Date.now()) / 60000);
+    const when = label === '다음' && mins > 0 ? ` <span class="dt-in">${mins >= 60 ? Math.floor(mins / 60) + '시간 ' : ''}${mins % 60}분 후</span>` : '';
+    return `<div class="dt-line${e.rest ? ' rest' : ''}"><span class="dt-lab">${label}</span><b>${_chFmt(e.sMin)}${e.eMin !== null ? '~' + _chFmt(e.eMin) : ''}</b> ${_chEsc(chEntryLabel(e))}${when}</div>`;
+  };
+  const lines = (nn.now ? fmtItem(nn.now, '지금') : '') + (nn.next ? fmtItem(nn.next, '다음') : '');
+  const setup = (!ch.usePost && !d.post)
+    ? '<button class="ch-btn" style="width:100%;margin-top:8px;" onclick="openDutySettings()">⚙ 근무지·번호 순환 설정하기</button>' : '';
+  el.innerHTML = `<div class="card-body">
+    <div class="dt-title">오늘 나의 근무 · ${_dutyDateLabel(today)}</div>
+    <div class="dt-main">${main}</div>
+    ${lines || (d.post && !d.leaveFull ? '<div class="dt-line rest">오늘 남은 근무가 없습니다</div>' : '')}
+    ${setup}
+  </div>`;
+}
+
+/* ── 일 근무스케줄표 ── */
+function dutyMoveDay(n) { dutyDate = n === 0 ? localDateStr() : chAddDays(dutyDate, n); dutyEditing = false; renderDuty(); }
+function dutyGoDay(ds) { dutyDate = ds; dutyView = 'day'; dutyEditing = false; renderDuty(); try { window.scrollTo(0, 0); } catch {} }
+function renderDutyDay(wp) {
+  const el = document.getElementById('dutyDayView');
+  if (!el) return;
+  const ds = dutyDate;
+  const d = chDayDuty(ds, wp);
+  const ch = wp.cityhall || {};
+  const base = chPostOn(ds, ch);
+  const isToday = ds === localDateStr();
+  const nav = `<div class="duty-nav">
+      <button class="cal-nav-btn" onclick="dutyMoveDay(-1)">◀</button>
+      <span class="duty-nav-title">${_dutyDateLabel(ds)}${isToday ? ' <small>오늘</small>' : ''}</span>
+      <button class="cal-nav-btn" onclick="dutyMoveDay(1)">▶</button>
+      ${isToday ? '' : '<button class="duty-today-btn" onclick="dutyMoveDay(0)">오늘</button>'}
+    </div>`;
+  if (!d.shiftT) {
+    el.innerHTML = nav + `<div class="card"><div class="card-body duty-empty">${d.type ? _dutyTypeBadge(d.type) + ' ' : ''}${d.reason || '근무 없음'}<br><small>근무 유형은 월현황 달력에서 바꿀 수 있습니다</small></div></div>`;
+    return;
+  }
+  // 그날 근무 변경 (근무지·번호·근무시간)
+  const autoLoc = d.council ? '의회(의회지원)' : (d.type === '윤번' && ((ch.useRoundDC ?? !!ch.usePost))) ? '데이터센터' : (d.type === '주간' || d.type === '야간') && base ? base.loc : '없음';
+  const autoNumV = (d.type === '윤번' || d.post?.loc === '데이터센터') ? (ch.roundNum || '1') : base?.num;
+  const autoNum = autoNumV ? (autoNumV === '조장' ? '조장' : autoNumV + '번') : '없음';
+  const locOpts = [['', `자동 (${autoLoc})`], ...CH_LOCS.map(l => [l, l])]
+    .map(([v, t]) => `<option value="${v}"${(d.ov.loc || '') === v ? ' selected' : ''}>${t}</option>`).join('');
+  const numOpts = [['', `자동 (${autoNum})`], ['1', '1번'], ['2', '2번'], ['3', '3번'], ['조장', '조장']]
+    .map(([v, t]) => `<option value="${v}"${(d.ov.num || '') === v ? ' selected' : ''}>${t}</option>`).join('');
+  const hasRows = Array.isArray(d.ov.rows);
+  const changed = !!(d.ov.loc || d.ov.num || hasRows);
+  const flags = [d.ov.loc || d.ov.num ? '근무지·번호 변경' : '', hasRows ? '근무시간 수정(결원)' : ''].filter(Boolean).join(' · ');
+  const ctrl = `<div class="card"><div class="card-body">
+      <div class="duty-sum">${_dutyTypeBadge(d.type === '주간대체' || d.type === '야간대체' ? d.shiftT : d.type)}
+        <b>${d.post ? chPostLabel(d.post) : '근무지 미지정'}</b>${d.post ? '' : `<span class="dt-kind">(${d.reason})</span>`}
+        <span class="dt-kind">${d.dayType === '휴일' ? '일·공휴일' : d.dayType} ${d.shiftT}${d.council ? ' · 의회지원' : ''}${d.leaveFull ? ' · 종일 휴가' : ''}</span>
+        ${changed ? `<span class="duty-flag">✎ ${flags}</span>` : ''}</div>
+      <div class="duty-chg">
+        <label>근무지<select class="duty-sel" onchange="dutySetLoc(this.value)">${locOpts}</select></label>
+        <label>번호<select class="duty-sel" onchange="dutySetNum(this.value)">${numOpts}</select></label>
+      </div>
+      <div class="duty-actions">
+        ${d.post ? (hasRows
+          ? `<button class="ch-btn" onclick="dutyToggleEdit()">${dutyEditing ? '수정 완료' : '그날 근무시간 수정'}</button><button class="ch-btn" onclick="dutyResetRows()">원래 근무표로</button>`
+          : '<button class="ch-btn" onclick="dutyStartEdit()">그날만 근무시간 수정 (결원 등)</button>') : ''}
+        ${changed ? '<button class="ch-btn danger" onclick="dutyClearDay()">그날 변경 모두 취소</button>' : ''}
+      </div>
+      <div class="field-hint">여기서 바꾼 내용은 <b>이 날짜에만</b> 적용되고 바로 저장됩니다 (알람에도 반영).</div>
+    </div></div>`;
+  // 근무표
+  let table;
+  if (!d.post) {
+    table = `<div class="duty-empty">그날 근무지를 지정하면 근무표가 표시됩니다</div>`;
+  } else if (dutyEditing && hasRows) {
+    table = `<div class="duty-info">그날만 쓰는 근무표 — 바꾸면 바로 저장됩니다</div>`
+      + (chRowsHtml(d.table, d.post.num, false, 'day') || '<div class="duty-empty">행이 없습니다</div>')
+      + `<div class="duty-actions"><button class="ch-btn" onclick="dayAddRow()">＋ 행 추가</button><button class="ch-btn" onclick="daySortRows()">시간순 정렬</button></div>`;
+  } else {
+    const onlyMine = !!document.getElementById('dutyOnlyMine')?.checked;
+    const sh = (!hasRows && d.sheetKey) ? chGetSheets(ch)[d.sheetKey] : null;
+    const rows = d.table.filter(r => r.s).map(r => ({ ...r, k: _chSortKey(r, d.shiftT) })).sort((a, b) => a.k - b.k);
+    let inner;
+    if (sh && sh.type === 'grid' && !onlyMine) inner = chGridTableHtml(sh, d.post.num, false);
+    else if (rows.length) inner = chListTableHtml(rows, d.post.num, false, onlyMine);
+    else inner = '';
+    if (onlyMine && rows.length && !rows.some(r => d.post.num && r.w.includes(d.post.num))) inner = '';
+    table = `<label class="duty-mine-tog"><input type="checkbox" id="dutyOnlyMine" ${onlyMine ? 'checked' : ''} onchange="renderDuty()"> 내 근무만 보기</label>`
+      + (inner || `<div class="duty-empty">${rows.length ? '내 번호가 들어간 근무가 없습니다' : (d.reason || '등록된 근무표가 없습니다') + ' — ⚙ 근무 설정에서 입력하거나 "그날만 근무시간 수정"으로 입력'}</div>`)
+      + (sh?.memo ? `<div class="sh-memo">${_chEsc(sh.memo)}</div>` : '');
+  }
+  el.innerHTML = nav + ctrl + `<div class="card"><div class="card-head"><span class="card-title">일 근무스케줄표</span>${d.post ? `<span class="duty-src">${hasRows ? '그날 수정본' : d.post.loc === '데이터센터' ? '윤번 · 데이터센터' : `${d.post.loc} · ${d.dayType === '휴일' ? '일·공휴일' : d.dayType} · ${d.shiftT}`}</span>` : ''}</div><div class="card-body">${table}</div></div>`;
+}
+function _dutyOvUpdate(fn) {
+  const ov = loadDutyDay(dutyDate);
+  fn(ov);
+  saveDutyDay(dutyDate, ov);
+  try { scheduleCityhallAlarms(); } catch {}
+  renderDuty();
+}
+function dutySetLoc(v) {
+  _dutyOvUpdate(ov => {
+    if ((ov.loc || '') === v) return;
+    if (ov.rows) { delete ov.rows; showToast('근무지를 바꿔 그날 수정한 근무시간은 초기화했습니다'); }
+    if (v) ov.loc = v; else delete ov.loc;
+  });
+}
+function dutySetNum(v) { _dutyOvUpdate(ov => { if (v) ov.num = v; else delete ov.num; }); }
+function dutyStartEdit() {
+  const d = chDayDuty(dutyDate, _dutyWp());
+  if (!d.post) return;
+  dutyEditing = true;
+  _dutyOvUpdate(ov => { ov.rows = d.table.map(_chNormRow); });
+  showToast('그날 근무표를 복사했습니다 — 바꾼 내용은 이 날짜에만 적용');
+}
+function dutyToggleEdit() { dutyEditing = !dutyEditing; renderDuty(); }
+function dutyResetRows() {
+  if (!confirm('그날 수정한 근무시간을 지우고 원래 근무표로 되돌릴까요?')) return;
+  dutyEditing = false;
+  _dutyOvUpdate(ov => { delete ov.rows; });
+}
+function dutyClearDay() {
+  if (!confirm('이 날짜의 근무지·번호·근무시간 변경을 모두 취소할까요?')) return;
+  dutyEditing = false;
+  _dutyOvUpdate(ov => { delete ov.loc; delete ov.num; delete ov.rows; });
+}
+function dayEditCell(i, field, val) {
+  const unit = chSlotUnit(_dutyWp().cityhall || {});
+  _dutyOvUpdate(ov => { if (ov.rows?.[i]) _chApplyEdit(ov.rows[i], field, val, unit); });
+}
+function dayAddRow() {
+  const unit = chSlotUnit(_dutyWp().cityhall || {});
+  _dutyOvUpdate(ov => { ov.rows = ov.rows || []; ov.rows.push(_chNewRow(ov.rows, unit)); });
+}
+function dayDelRow(i) { _dutyOvUpdate(ov => { ov.rows?.splice(i, 1); }); }
+function daySortRows() {
+  const d = chDayDuty(dutyDate, _dutyWp());
+  _dutyOvUpdate(ov => { ov.rows?.sort((a, b) => _chSortKey(a, d.shiftT) - _chSortKey(b, d.shiftT)); });
+}
+
+/* ── 월 근무현황 ── */
+function dutyMoveMonth(n) {
+  let [y, m] = dutyYM;
+  m += n;
+  if (m < 1) { m = 12; y--; }
+  if (m > 12) { m = 1; y++; }
+  dutyYM = [y, m];
+  renderDuty();
+}
+function renderDutyMonth(wp) {
+  const el = document.getElementById('dutyMonthView');
+  if (!el) return;
+  const [y, m] = dutyYM;
+  const cells = buildMonthlyCells(y, m);
+  const tables = chGetTables(wp.cityhall || {});
+  const today = localDateStr();
+  const cnt = {};
+  let work = 0;
+  const rows = cells.map(c => {
+    const d = chDayDuty(c.dateStr, wp, c, tables);
+    if (d.shiftT) work++;
+    if (d.post) cnt[d.post.loc] = (cnt[d.post.loc] || 0) + 1;
+    const changed = d.ov.loc || d.ov.num || Array.isArray(d.ov.rows);
+    const where = d.post ? `<b>${chPostLabel(d.post)}</b>` : `<span class="muted">${d.shiftT ? '근무지 미지정' : ''}</span>`;
+    const extra = [
+      d.council ? '의회지원' : '',
+      c.leave ? (LEAVE_LABELS[c.leave.type] || c.leave.type) + (c.leave.half ? '½' : '') : '',
+      changed ? '✎변경' : '',
+      c.holidayName || '',
+    ].filter(Boolean).join(' · ');
+    const typeShown = c.isSubstitute ? (c.substituteType === '야간대체' ? '야간' : '주간') : c.finalType;
+    return `<div class="dmon-row${c.dateStr === today ? ' today' : ''}${d.shiftT ? '' : ' off'}" onclick="dutyGoDay('${c.dateStr}')">
+      <span class="d${c.dow === 0 || c.isHolidayDay ? ' sun' : c.dow === 6 ? ' sat' : ''}">${c.day} <small>${DOW_KR[c.dow]}</small></span>
+      ${_dutyTypeBadge(typeShown)}${c.isSubstitute ? '<span class="dmon-sub">대체</span>' : ''}
+      <span class="loc">${where}</span>
+      <span class="ex">${extra}</span>
+    </div>`;
+  }).join('');
+  const sum = CH_LOCS.filter(l => cnt[l]).map(l => `${l} ${cnt[l]}일`).join(' · ');
+  el.innerHTML = `<div class="duty-nav">
+      <button class="cal-nav-btn" onclick="dutyMoveMonth(-1)">◀</button>
+      <span class="duty-nav-title">${y}년 ${m}월</span>
+      <button class="cal-nav-btn" onclick="dutyMoveMonth(1)">▶</button>
+    </div>
+    <div class="card"><div class="card-head"><span class="card-title">월 근무현황</span><span class="duty-src">근무 ${work}일</span></div>
+      <div class="card-body" style="padding:8px 10px;">
+        ${sum ? `<div class="duty-info" style="margin:0 4px 8px;">${sum}</div>` : ''}
+        ${rows}
+        <div class="field-hint" style="margin:8px 4px 0;">날짜를 누르면 그날 근무스케줄표로 이동합니다. 윤번·휴가·대체근무는 월현황 달력에서 입력한 내용이 반영됩니다.</div>
+      </div></div>`;
+}
+
+/* ── ⚙ 근무 설정 열기/닫기/저장 ── */
+function openDutySettings() {
+  goScreen('duty');
+  document.getElementById('dutyMain').style.display = 'none';
+  document.getElementById('dutySettings').style.display = '';
+  document.getElementById('dutyHeadMain').style.display = 'none';
+  document.getElementById('dutyHeadSet').style.display = '';
+  document.getElementById('dutyViewTabs').style.display = 'none';
+  onCityhallToggle();
+  renderPostPreview();
+  renderDutyEditor();
+  renderCityhallPreview();
+  try { window.scrollTo(0, 0); } catch {}
+}
+function closeDutySettings() {
+  document.getElementById('dutyMain').style.display = '';
+  document.getElementById('dutySettings').style.display = 'none';
+  document.getElementById('dutyHeadMain').style.display = '';
+  document.getElementById('dutyHeadSet').style.display = 'none';
+  document.getElementById('dutyViewTabs').style.display = '';
+  renderDuty();
+}
+function saveDutySettings() {
+  saveAll();
+  renderCityhallPreview();
 }
 
 function cellKey(dateStr) { return `cell_${dateStr}`; }
@@ -6155,6 +7061,7 @@ function renderCal() {
   renderCalDowHeader(weekStart);
   const firstDow = leadingBlanks(calYear, calMonth, weekStart);
   const chCfg = cfg?.workplace?.cityhall || null;
+  const chTables = chCfg ? chGetTables(chCfg) : null;
   let html = '';
 
   // 교대반은 7열 그리드 (주간반 8열 클래스 제거)
@@ -6205,13 +7112,13 @@ function renderCal() {
 
     // 시청 추가 설정: 근무지·번호(주간·야간 근무일), 의회지원(자동 윤번 3번째마다)
     let chTag = '';
-    if (chCfg && !cell.isSubstitute) {
-      if ((ft === '주간' || ft === '야간') && chCfg.usePost) {
-        const post = chPostOn(cell.dateStr, chCfg);
-        if (post) chTag += `<div class="cal-sub post">${post.loc}${post.num === '조장' ? '조장' : post.num}</div>`;
-      }
-      if (ft === '윤번' && cell.autoType === '윤번' && isCouncilDay(cell.dateStr, cfg.workplace)) {
+    if (chCfg) {
+      const duty = chDayDuty(cell.dateStr, cfg.workplace, cell, chTables);
+      if (duty.council && !duty.ov.loc) {
         chTag += `<div class="cal-sub council">의회</div>`;
+      } else if (duty.post) {
+        const n = duty.post.num ? (duty.post.num === '조장' ? '조장' : duty.post.num) : '';
+        chTag += `<div class="cal-sub post">${CH_LOC_SHORT[duty.post.loc] || duty.post.loc}${n}${duty.ov.loc || duty.ov.num || duty.ov.rows ? '✎' : ''}</div>`;
       }
     }
 
